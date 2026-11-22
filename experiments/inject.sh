@@ -14,8 +14,9 @@ declare -A IP=([node1]=192.168.122.11 [node2]=192.168.122.12)
 TARGET_IP="${IP[$NODE]:?unknown node $NODE}"
 RUN_ON="$TARGET_IP"
 DIR="$(cd "$(dirname "$0")" && pwd)"
-LOG="$DIR/results/injections.csv"
-mkdir -p "$DIR/results"
+# INJECT_LOG=/path/to/file.csv redirects the log (used to keep new runs away from the run-2 files)
+LOG="${INJECT_LOG:-$DIR/results/injections.csv}"
+mkdir -p "$(dirname "$LOG")"
 [[ -f "$LOG" ]] || echo "fault,node,label,injected_at" > "$LOG"
 
 STAMP='date -u +%Y-%m-%dT%H:%M:%S.%3N+00:00'
