@@ -1,0 +1,16 @@
+15:51:04 192.168.122.11: node - laptop = +28.9 ms (RTT 1.6-3.3 ms)
+15:51:06 192.168.122.12: node - laptop = +26.8 ms (RTT 1.7-6.2 ms)
+--- trial 1/5
+injected brute on node1 at 2026-11-22T10:21:06.417+00:00 (auto)
+--- trial 2/5
+injected brute on node1 at 2026-11-22T10:23:22.555+00:00 (auto)
+--- trial 3/5
+injected brute on node1 at 2026-11-22T10:25:38.676+00:00 (auto)
+--- trial 4/5
+injected brute on node1 at 2026-11-22T10:27:54.767+00:00 (auto)
+--- trial 5/5
+injected brute on node1 at 2026-11-22T10:30:10.876+00:00 (auto)
+done. Analyse with: python3 /home/yug/selfheal/experiments/report.py
+16:02:28 192.168.122.11: node - laptop = +36.2 ms (RTT 3.3-5.6 ms)
+16:02:30 192.168.122.12: node - laptop = +6.8 ms (RTT 2.1-6.1 ms)
+== done 10:32:30

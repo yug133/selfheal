@@ -1,0 +1,6 @@
+fault,node,label,injected_at,incident,type,detect_s,recover_s,attempts,outcome,expected,as_expected,downtime_s
+brute,node1,auto,2026-11-22T10:21:06.417+00:00,95,SSH_BRUTEFORCE,9.82,31.82,1,auto-recovered,auto-recovered,True,
+brute,node1,auto,2026-11-22T10:23:22.555+00:00,96,SSH_BRUTEFORCE,5.71,26.72,1,auto-recovered,auto-recovered,True,
+brute,node1,auto,2026-11-22T10:25:38.676+00:00,97,SSH_BRUTEFORCE,7.64,28.64,1,auto-recovered,auto-recovered,True,
+brute,node1,auto,2026-11-22T10:27:54.767+00:00,98,SSH_BRUTEFORCE,6.59,27.6,1,auto-recovered,auto-recovered,True,
+brute,node1,auto,2026-11-22T10:30:10.876+00:00,99,SSH_BRUTEFORCE,6.53,29.54,1,auto-recovered,auto-recovered,True,

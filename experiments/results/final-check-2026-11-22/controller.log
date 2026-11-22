@@ -76,3 +76,8 @@ INFO:     Uvicorn running on http://192.168.122.1:8001 (Press CTRL+C to quit)
 2026-11-22 15:39:25,975 INFO selfheal.engine: incident 94 opened: SERVICE_FAILED nginx on node2
 2026-11-22 15:39:25,995 WARNING selfheal.engine: incident 94 escalated: Circuit breaker open: 3 automatic recoveries of nginx on node2 in the last 300s. A human should find the root cause.
 2026-11-22 15:39:29,976 INFO selfheal.engine: incident 94 resolved: Condition cleared after escalation (fixed manually or transient).
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [72116]

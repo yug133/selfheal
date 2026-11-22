@@ -1,0 +1,10 @@
+
+5 trials -> results/final-check-2026-11-22/phase5b/trials.csv
+
+fault         label     n  detected  as expected  detection s / recovery s / downtime s
+brute         auto      5         5            5
+                detection : mean 7.26 | median 6.59 | min 5.71 | max 9.82
+                recovery  : mean 28.86 | median 28.64 | min 26.72 | max 31.82
+
+Recovery success rate: 5/5 = 100% (eligible = trials whose policy allows automatic recovery)
+False positives (incidents no injected fault explains): 0

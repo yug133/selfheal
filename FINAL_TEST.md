@@ -4,8 +4,8 @@
 nodes (deployed 09:23 UTC). Evidence folder `experiments/results/final-check-2026-11-22/` (below: `FC/`).
 Incident ids are rows in `controller/selfheal.db`. Bugs, root causes and fixes: `TESTLOG.md`.
 
-**Totals: 46 tests: 42 PASS, 3 FAIL, 1 not established.** The 3 FAILs are P5.1–P5.3 (Phase 5, strict run-2
-min–max rule; not a regression). Not established: the code-level answer to P0.3. Two tests (P3.4, P4e.2) failed
+**Totals: 49 tests: 45 PASS, 3 FAIL, 1 not established.** The 3 FAILs are P5.1–P5.3 (Phase 5, strict run-2
+min–max rule; not a regression). Phase 5b (3 tests) re-measured brute force with a clean SSH window. Not established: the code-level answer to P0.3. Two tests (P3.4, P4e.2) failed
 first and pass after a fix (counted as PASS, both runs shown); the three Phase 6 layout bugs were known before.
 
 ## Results
@@ -48,7 +48,7 @@ first and pass after a fix (counted as PASS, both runs shown); the three Phase 6
 | P4f.3 | 30 s cooldown | PASS (extra run) | #67 job dispatched at #66 verified + 30.04 s (`phase3/f-cooldown.txt`) |
 | P5.1 | crash-nginx node1 ×5: 100 % recovery, values in run-2 range | FAIL (1 value) | 5/5 recovered; downtime 7.63 s > 6.76 s (#80). Cause: random report/poll phases, not a regression (`FC/phase5/breakdown.txt`) |
 | P5.2 | hang-backend node1 ×5 | FAIL (2 values) | 5/5; detection 8.96 s > 7.97 s (#83), downtime 9.08 s > 9.05 s. Same cause |
-| P5.3 | brute node1 ×3 | FAIL (3 values) | 3/3; detection 6.81 s and 3.56 s outside 3.67–5.68; fault→verified 25.57 s < 25.67 s (faster) |
+| P5.3 | brute node1 ×3 | FAIL (3 values) | 3/3; detection 6.81 s and 3.56 s outside 3.67–5.68; fault→verified 25.57 s < 25.67 s (faster). Trials 2–3 (#87/#88) had a stale SSH window, like run-2 trials 2–5: see Phase 5b |
 | P5.4 | cpu-spike node2 ×3: 0 false positives | PASS | 3/3 no incident; 0 false positives over the whole run |
 | P5 overall | every value inside run-2 min–max, 100 % recovery, 0 FP | **FAIL** | 13/13 recovered, 0 FP, 5 values outside; kept as FAIL by decision; cause analysis in TESTLOG |
 | P6.1 | 390 px: status label no longer overlaps timer, label kept | PASS | commit `60f98bb`; text check clean |
@@ -57,7 +57,10 @@ first and pass after a fix (counted as PASS, both runs shown); the three Phase 6
 | P6.4 | clipped/overlapping-text check in shots-lib.mjs, in report.json, PROBLEM lines | PASS | `findTextProblems()`; detects the old bugs; false positive in scroll boxes fixed (`df9c322`) |
 | P6.5 | /impeccable audit cross-check, real bugs only | PASS (partial) | file scan 0 findings; rendered scan could not run (SSE keeps network busy); manual review: 1 P3 noted, not changed (`FC/phase6/impeccable-audit.md`) |
 | P6.6 | report.json: 110 shots, 0 overflow, 0 clipped, 0 unexpected console errors | PASS | 92 mock + 4 live + 14 real; 0/0/0/0 (`FC/phase6/report-summary.txt`) |
-| P6.7 | real shots reviewed: no fade artifacts, key complete, caption counts only automatic recoveries, UTC note | PASS | checked real-overview (light/dark, 1440/390), crash-open, incident-auto-recovery, awaiting-approval, confirm-approve, approved-resolved. Note: brute rows #87/#88 show a wrong "first bad" (TESTLOG, not fixed) |
+| P6.7 | real shots reviewed: no fade artifacts, key complete, caption counts only automatic recoveries, UTC note | PASS | checked real-overview (light/dark, 1440/390), crash-open, incident-auto-recovery, awaiting-approval, confirm-approve, approved-resolved. First review showed brute rows #87/#88 with "1 min" (stale SSH window); re-taken in Phase 5b, see P5b.3 |
+| P5b.1 | brute ×5 at 130 s: every trial has a clean SSH window (a = first_bad − injection > 0) | PASS | a = +2.06 … +2.73 s for #95–#99 (`FC/phase5b/table.txt`) |
+| P5b.2 | brute ×5: detected, blocked, verified, 0 false positives | PASS | 5/5 detected, 5/5 blocked, 5/5 verified; 0 FP (`FC/phase5b/report.txt`) |
+| P5b.3 | real-overview "Time to detect" panel: no brute row "detected after 1 min" | PASS | after 2 check-real runs the panel lists #89–#103; brute #95–#99 at 3.7–7.1 s (`FC/phase5b/check-real.txt`, real-overview-light-1440) |
 | C | cleanup: reset all, agents running, no ufw blocks, controller running | PASS | `FC/cleanup-final-state.txt` |
 
 ## Phase 5 – regression measurement vs run 2
@@ -89,8 +92,28 @@ changed (engine dispatch 0.00 s, restart 0.04–0.07 s, verification 1.2–2.4 s
 come from where a fault lands in the agent's 3 s report cycle (0–3 s), where a job lands in its 2 s poll cycle
 (0–2 s), the two hang persistence modes (6.1 s / 7.0 s, both in run 2) and hydra's timing (brute values on both
 sides). An unchanged system passes this rule with probability 0.0008 (n = 10 vs m = 5 per metric); permutation tests
-on the medians give p = 0.13–1.00 for every metric. **Run-2 numbers remain usable for the report**: the medians are
-not distinguishable from today's, recovery is 100 % and false positives 0.
+on the medians give p = 0.13–1.00 for every metric. **Run-2 crash, hang and cpu-spike numbers remain usable for the
+report**: the medians are not distinguishable from today's, recovery is 100 % and false positives 0. **Run-2 brute
+numbers do not**: see Phase 5b.
+
+## Phase 5b – brute force with a clean SSH window
+
+Run 2 ran brute trials 60–65 s apart. The engine counts the agent's whole 60 s SSH window
+(`engine.py:323–330`), so from trial 2 on the window still held the previous attack's failures and one new failure
+re-opened the incident (first_bad_at ~55 s before the injection). Re-measured without changing engine.py or agent.py:
+node1 checked for 0 failures from 192.168.122.12 in the last 60 s, then `run_trials.sh brute node1 5 130`
+(2026-11-22 10:21–10:32 UTC; clock node1 − laptop +29 → +36 ms). Output `FC/phase5b/`.
+
+| | detection (n, median, min–max) s | fault→verified (n, median, min–max) s | blocked |
+|---|---|---|---|
+| run 2, all 5 | 5, 4.70, 3.67–5.68 | 5, 27.66, 25.67–62.65 | 5/5 |
+| run 2, trial 1 only (clean) | 1, 4.70, 4.70–4.70 | 1, 25.70, 25.70–25.70 | 1/1 |
+| final #86 (clean) | 1, 6.81, 6.81–6.81 | 1, 27.81, 27.81–27.81 | 1/1 |
+| **phase 5b (130 s)** | **5, 6.59, 5.71–9.82** | **5, 28.64, 26.72–31.82** | **5/5** |
+
+All 5 Phase 5b trials are clean (a = +2.06 … +2.73 s: the first failure in the window is the new attack's). Run 2's
+trials 2–5 had a = −52.8 … −57.3 s. Run 2's brute detection (median 4.70 s) is therefore biased low; the clean figures
+are about 2 s longer. Use the Phase 5b row for brute force in the report.
 
 ## Environment
 

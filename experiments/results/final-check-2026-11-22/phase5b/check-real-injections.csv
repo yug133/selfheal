@@ -1,0 +1,5 @@
+fault,node,label,injected_at
+crash-nginx,node1,dashboard-check,2026-11-22T10:33:17.132+00:00
+stop-nginx,node1,dashboard-check,2026-11-22T10:33:30.295+00:00
+crash-nginx,node1,dashboard-check,2026-11-22T10:34:37.954+00:00
+stop-nginx,node1,dashboard-check,2026-11-22T10:34:49.455+00:00

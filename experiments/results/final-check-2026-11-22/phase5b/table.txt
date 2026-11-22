@@ -1,0 +1,14 @@
+Phase 5b trials (a = first_bad_at - injected_at; must be > 0):
+  #95   injected 10:21:06.417  first_bad 10:21:09.151  a = +2.73 s  OK  detect 9.82 s  verified 31.82 s  blocked True  | 8 failed SSH password attempts from 192.168.122.12 in the la
+  #96   injected 10:23:22.555  first_bad 10:23:24.616  a = +2.06 s  OK  detect 5.71 s  verified 26.72 s  blocked True  | 8 failed SSH password attempts from 192.168.122.12 in the la
+  #97   injected 10:25:38.676  first_bad 10:25:40.889  a = +2.21 s  OK  detect 7.64 s  verified 28.64 s  blocked True  | 12 failed SSH password attempts from 192.168.122.12 in the l
+  #98   injected 10:27:54.767  first_bad 10:27:56.971  a = +2.20 s  OK  detect 6.59 s  verified 27.6 s  blocked True  | 8 failed SSH password attempts from 192.168.122.12 in the la
+  #99   injected 10:30:10.876  first_bad 10:30:13.092  a = +2.22 s  OK  detect 6.53 s  verified 29.54 s  blocked True  | 8 failed SSH password attempts from 192.168.122.12 in the la
+  run 2 a per trial: [2.36, -53.27, -57.3, -53.15, -52.75]   phase 5 a per trial: [2.44, -55.84, -56.8]
+
+| | detection (n, median, min–max) s | fault→verified (n, median, min–max) s | blocked |
+|---|---|---|---|
+| run 2, all 5 | 5, 4.70, 3.67–5.68 | 5, 27.66, 25.67–62.65 | 5/5 |
+| run 2, trial 1 only (clean) | 1, 4.70, 4.70–4.70 | 1, 25.70, 25.70–25.70 | 1/1 |
+| final #86 (clean) | 1, 6.81, 6.81–6.81 | 1, 27.81, 27.81–27.81 | 1/1 |
+| phase 5b (130 s) | 5, 6.59, 5.71–9.82 | 5, 28.64, 26.72–31.82 | 5/5 |

@@ -1,0 +1,34 @@
+=== check-real run 1 10:33:14
+ok   [16:03:14] page is live (stream open)
+ok   [16:03:14] starting state: "All clear."
+ok   [16:03:17] inject: injected crash-nginx on node1 at 2026-11-22T10:33:17.132+00:00 (dashboard-check)
+ok   [16:03:23] incident shown on screen 5.9 s after inject returned
+ok   [16:03:26] resolved on screen 9.3 s after inject returned (/incidents/100)
+ok   [16:03:26] recovery row: #100 nginx on node1 Service failed 3.9 s 6.9 s
+ok   [16:03:30] inject: injected stop-nginx on node1 at 2026-11-22T10:33:30.295+00:00 (dashboard-check)
+ok   [16:03:35] "Approve restart" shown 4.9 s after inject
+ok   [16:03:37] confirmation: nginx on node1 was stopped cleanly (Result=success). That usually means someone stopped it on purpose, so the system did not restart it on its own.
+ok   [16:03:37] controller accepted the approval
+ok   [16:03:41] approved incident resolved on screen 10.9 s after inject
+ok   [16:03:54] no reloads during the run (1 navigation)
+ok   [16:03:54] no console errors
+14 shots taken now; report.json holds 110 (92 mock, 4 live, 14 real).
+No horizontal overflow, no clipped or overlapping text and no unexpected console errors in any shot.
+exit 0
+=== check-real run 2 10:34:34
+ok   [16:04:35] page is live (stream open)
+ok   [16:04:35] starting state: "All clear."
+ok   [16:04:37] inject: injected crash-nginx on node1 at 2026-11-22T10:34:37.954+00:00 (dashboard-check)
+ok   [16:04:42] incident shown on screen 4.9 s after inject returned
+ok   [16:04:45] resolved on screen 7.8 s after inject returned (/incidents/102)
+ok   [16:04:45] recovery row: #102 nginx on node1 Service failed 3.2 s 7.2 s
+ok   [16:04:49] inject: injected stop-nginx on node1 at 2026-11-22T10:34:49.455+00:00 (dashboard-check)
+ok   [16:04:54] "Approve restart" shown 5.4 s after inject
+ok   [16:04:56] confirmation: nginx on node1 was stopped cleanly (Result=success). That usually means someone stopped it on purpose, so the system did not restart it on its own.
+ok   [16:04:57] controller accepted the approval
+ok   [16:05:00] approved incident resolved on screen 11.4 s after inject
+ok   [16:05:14] no reloads during the run (1 navigation)
+ok   [16:05:14] no console errors
+14 shots taken now; report.json holds 110 (92 mock, 4 live, 14 real).
+No horizontal overflow, no clipped or overlapping text and no unexpected console errors in any shot.
+exit 0

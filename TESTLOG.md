@@ -97,15 +97,33 @@ The 6 `dashboard-check` rows of Nov 20 are only in `injections-after-ui-tests.cs
 - **Re-test:** the pre-fix dashboard CSS (checked out from `35facb6` temporarily) is still flagged
   (label/timer 19x11 px at 390), the current one is clean; all 110 shots clean.
 
+### Brute window: brute-force trials less than 60 s + attack apart are not independent (not fixed in code)
+- **Symptom:** in Phase 5, #87/#88 showed "detected after 1 min, verified 1 min 22 s" on the dashboard, and their
+  `first_bad_at` lay ~55 s *before* the injection (`FC/phase5/breakdown.txt`: a = −55.84 s, −56.80 s). Run 2 had the
+  same in trials 2–5 (#22–#25: a = −53.27, −57.30, −53.15, −52.75 s); only trial 1 (#21, a = +2.36 s) was clean.
+- **Cause:** `controller/engine.py:323–330`. The rule counts the agent's whole 60 s SSH window (`info["count"] >=
+  threshold`); the block check (`last <= blocked_at + grace_s`) stops skipping as soon as ONE new failure arrives
+  after the previous block; and `first_bad` is the oldest failure in the window. With trials 60–65 s apart
+  (`run_trials.sh brute node1 5 60`) the window still held the previous attack's ~8–20 failures, so the first new
+  failure re-opened the incident: detection was shortened (not only the dashboard's "first bad"), and report.py's
+  detection and fault→verified times for those trials are biased low. **Correction:** earlier in this log I wrote
+  that report.py's numbers were unaffected; that was wrong.
+- **Why the engine was not changed:** the user decided not to change engine.py/agent.py in the final test. The rule
+  "≥ 5 failures from one IP in 60 s" is what README specifies and what run 2 measured; a correct fix needs
+  per-failure times from the agent (or resetting the count at each block) and would change detection behaviour and
+  invalidate every brute number. It is a property of back-to-back attacks from the same address, not of a single
+  attack (#60, #86 and run-2 #21 are correct).
+- **Evidence / re-measurement (Phase 5b, `FC/phase5b/`):** `run_trials.sh brute node1 5 130` after checking node1
+  had 0 failures from 192.168.122.12 in the last 60 s. All 5 trials clean: a = +2.06 … +2.73 s (`table.txt`).
+  Detection median 6.59 s (5.71–9.82), fault→verified 28.64 s (26.72–31.82), 5/5 blocked and verified, 0 false
+  positives (`report.txt`). Run 2 brute (4.70 s / 27.66 s) therefore understates detection; for the report use the
+  Phase 5b figures (or run-2 trial 1 only: 4.70 s / 25.70 s, n = 1).
+- **Dashboard:** `check-real.mjs` was run twice (the panel lists the 15 most recent resolved incidents, `app.py`
+  `LIMIT 15`; one run would have left #87/#88 as the last two rows). real-overview now shows #89–#103, brute rows
+  #95–#99 at 3.7–7.1 s detected / 24.7–29.1 s verified; no "1 min" row (`FC/phase5b/check-real.txt`).
+
 ### Not fixed / noted
-- **Brute-force incidents opened less than 60 s after an earlier one show a wrong "first bad observation"**
-  (dashboard only). #87/#88 show "detected after 1 min, verified 1 min 22 s" while report.py measures 4.66 s /
-  25.67 s for #87 and 3.56 s / 25.57 s for #88. Cause: `engine.py:331` uses `first` of the agent's 60 s SSH window, which still
-  contains the previous (already blocked) attack's failures when trials are 65 s apart (`FC/phase5/breakdown.txt`,
-  a ≈ −55 s). Present in run 2 too (#22–#25, a ≈ −53 s). report.py measures from the injection time, so run-2 and
-  Phase 5 numbers are unaffected; a single attack (#60, #86) is shown correctly. A correct fix needs per-failure
-  times from the agent and an engine change, so it was left for the user to decide (the real-overview screenshots
-  contain these two rows).
+- **Brute window**: see the entry "Brute window" above (not fixed in code; re-measured in Phase 5b).
 - **Phase 4a, correct token from the wrong IP** was tested in-process (real app.py, test tokens, temp DB,
   `FC/phase4/4a-inprocess.txt`, 8/8), not live: reading the real tokens from `~/.bash_history` was blocked by the
   permission classifier, and the nodes' `/etc/selfheal/agent.json` needs root.
@@ -138,7 +156,8 @@ Cause (from `breakdown.txt`): no stage the code controls changed. Engine dispatc
 0.04–0.07 s, verification 1.2–2.4 s (run 2: 1.2–3.0 s). The out-of-range values come from two random phases that
 the design bounds: fault → first unhealthy report (0–3 s, agent report interval) and dispatch → claim (0–2 s, poll
 interval), plus the 6.1 s / 7.0 s persistence modes for hangs (both present in run 2) and hydra's attempt timing
-(brute values fall on both sides). E.g. #80 = a 2.43 s + d 1.71 s together; run 2 had a ≤ 2.77, d ≤ 1.61, never both.
+(brute values fall on both sides; note that Phase 5 brute trials 2–3, like run-2 trials 2–5, did not have a clean SSH
+window: see "Brute window" and Phase 5b). E.g. #80 = a 2.43 s + d 1.71 s together; run 2 had a ≤ 2.77, d ≤ 1.61, never both.
 Clock offset changes (< 0.1 s) cannot explain it. Not a regression → nothing fixed, nothing re-run.
 
 Why the criterion itself is the problem (`stats.txt`): if run 2 and the new run come from the same system, the
