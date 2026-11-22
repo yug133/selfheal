@@ -1,0 +1,20 @@
+ok   Tab reaches "Retry once" in 4 presses; focus outline: solid 2px
+ok   Enter opens the confirmation; focus is on its Retry once button
+ok   Tab moves to Cancel
+ok   Cancel closes the confirmation and returns focus to the Retry once button
+ok   Escape also cancels and returns focus
+ok   Tab reaches "Approve restart" (3 more presses)
+ok   Confirming shows "Restart approved." (button and result use the same words)
+ok   incident #3 moved from open to resolved without a reload
+ok   live region announced: "Incident 3 resolved, verified healthy 49.3 s after it was first seen failing."
+ok   no page errors
+ok   [light] starts all clear
+ok   [light] incident appeared without reload: "nginx on node1 failed"
+ok   announced: "New incident 6: nginx on node1 failed. Recovering."
+ok   [light] resolved on screen 4.3 s later, back to "All clear."
+ok   [dark] starts all clear
+ok   [dark] incident appeared without reload: "nginx on node1 failed"
+ok   announced: "New incident 6: nginx on node1 failed. Recovering."
+ok   [dark] resolved on screen 4.3 s later, back to "All clear."
+4 shots taken now; report.json holds 96 (92 mock, 4 live).
+No horizontal overflow, no clipped or overlapping text and no unexpected console errors in any shot.

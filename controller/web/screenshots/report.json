@@ -39,6 +39,8 @@
     "file": "confirm-approve-stopped-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -46,6 +48,8 @@
     "file": "confirm-approve-stopped-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -53,6 +57,8 @@
     "file": "confirm-approve-stopped-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -60,6 +66,8 @@
     "file": "confirm-approve-stopped-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -67,6 +75,8 @@
     "file": "confirm-retry-breaker-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -74,6 +84,8 @@
     "file": "confirm-retry-breaker-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -81,6 +93,8 @@
     "file": "confirm-retry-breaker-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -88,6 +102,8 @@
     "file": "confirm-retry-breaker-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -95,6 +111,8 @@
     "file": "confirm-retry-exhausted-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -102,6 +120,8 @@
     "file": "confirm-retry-exhausted-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -109,6 +129,8 @@
     "file": "confirm-retry-exhausted-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -116,6 +138,8 @@
     "file": "confirm-retry-exhausted-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -123,6 +147,8 @@
     "file": "incident-approved-recovery-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -130,6 +156,8 @@
     "file": "incident-approved-recovery-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -137,6 +165,8 @@
     "file": "incident-approved-recovery-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -144,6 +174,8 @@
     "file": "incident-approved-recovery-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -151,6 +183,8 @@
     "file": "incident-auto-recovery-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -158,6 +192,8 @@
     "file": "incident-auto-recovery-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -165,6 +201,8 @@
     "file": "incident-auto-recovery-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -172,6 +210,8 @@
     "file": "incident-auto-recovery-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -179,6 +219,8 @@
     "file": "incident-awaiting-approval-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -186,6 +228,8 @@
     "file": "incident-awaiting-approval-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -193,6 +237,8 @@
     "file": "incident-awaiting-approval-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -200,6 +246,8 @@
     "file": "incident-awaiting-approval-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -207,6 +255,8 @@
     "file": "incident-circuit-breaker-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -214,6 +264,8 @@
     "file": "incident-circuit-breaker-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -221,6 +273,8 @@
     "file": "incident-circuit-breaker-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -228,6 +282,8 @@
     "file": "incident-circuit-breaker-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -235,6 +291,8 @@
     "file": "incident-escalated-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -242,6 +300,8 @@
     "file": "incident-escalated-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -249,6 +309,8 @@
     "file": "incident-escalated-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -256,6 +318,8 @@
     "file": "incident-escalated-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -263,6 +327,8 @@
     "file": "incident-hung-backend-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -270,6 +336,8 @@
     "file": "incident-hung-backend-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -277,6 +345,8 @@
     "file": "incident-hung-backend-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -284,6 +354,8 @@
     "file": "incident-hung-backend-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -291,6 +363,8 @@
     "file": "incident-long-error-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -298,6 +372,8 @@
     "file": "incident-long-error-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -305,6 +381,8 @@
     "file": "incident-long-error-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -312,6 +390,8 @@
     "file": "incident-long-error-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -319,6 +399,8 @@
     "file": "incident-not-found-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 3
   },
@@ -326,6 +408,8 @@
     "file": "incident-not-found-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 3
   },
@@ -333,6 +417,8 @@
     "file": "incident-not-found-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 3
   },
@@ -340,6 +426,8 @@
     "file": "incident-not-found-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 3
   },
@@ -347,6 +435,8 @@
     "file": "live-crash-appears-dark-1440.png",
     "source": "live",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -354,6 +444,8 @@
     "file": "live-crash-appears-light-1440.png",
     "source": "live",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -361,6 +453,8 @@
     "file": "live-crash-resolved-dark-1440.png",
     "source": "live",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -368,6 +462,8 @@
     "file": "live-crash-resolved-light-1440.png",
     "source": "live",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -375,6 +471,8 @@
     "file": "overview-circuit-breaker-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -382,6 +480,8 @@
     "file": "overview-circuit-breaker-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -389,6 +489,8 @@
     "file": "overview-circuit-breaker-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -396,6 +498,8 @@
     "file": "overview-circuit-breaker-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -403,6 +507,8 @@
     "file": "overview-empty-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -410,6 +516,8 @@
     "file": "overview-empty-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -417,6 +525,8 @@
     "file": "overview-empty-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -424,6 +534,8 @@
     "file": "overview-empty-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -503,6 +615,8 @@
     "file": "overview-incidents-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -510,6 +624,8 @@
     "file": "overview-incidents-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -517,6 +633,8 @@
     "file": "overview-incidents-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -524,6 +642,8 @@
     "file": "overview-incidents-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -531,6 +651,8 @@
     "file": "overview-long-error-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -538,6 +660,8 @@
     "file": "overview-long-error-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -545,6 +669,8 @@
     "file": "overview-long-error-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -552,6 +678,8 @@
     "file": "overview-long-error-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -559,6 +687,8 @@
     "file": "overview-node-offline-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -566,6 +696,8 @@
     "file": "overview-node-offline-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -573,6 +705,8 @@
     "file": "overview-node-offline-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -580,6 +714,8 @@
     "file": "overview-node-offline-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -587,6 +723,8 @@
     "file": "overview-stream-down-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 1
   },
@@ -594,6 +732,8 @@
     "file": "overview-stream-down-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 1
   },
@@ -601,6 +741,8 @@
     "file": "overview-stream-down-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 1
   },
@@ -608,6 +750,8 @@
     "file": "overview-stream-down-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 1
   },
@@ -615,6 +759,8 @@
     "file": "overview-ten-nodes-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -622,6 +768,8 @@
     "file": "overview-ten-nodes-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -629,6 +777,8 @@
     "file": "overview-ten-nodes-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -636,6 +786,8 @@
     "file": "overview-ten-nodes-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -643,6 +795,8 @@
     "file": "overview-unreachable-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 3
   },
@@ -650,27 +804,35 @@
     "file": "overview-unreachable-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
-    "expectedErrors": 3
+    "expectedErrors": 1
   },
   {
     "file": "overview-unreachable-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
-    "expectedErrors": 3
+    "expectedErrors": 2
   },
   {
     "file": "overview-unreachable-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
-    "expectedErrors": 3
+    "expectedErrors": 1
   },
   {
     "file": "page-not-found-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -678,6 +840,8 @@
     "file": "page-not-found-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -685,6 +849,8 @@
     "file": "page-not-found-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -692,6 +858,8 @@
     "file": "page-not-found-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   }

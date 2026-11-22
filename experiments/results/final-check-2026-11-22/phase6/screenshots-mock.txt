@@ -1,0 +1,3 @@
+92 screenshots in /home/yug/selfheal/controller/web/screenshots/
+92 shots taken now; report.json holds 96 (92 mock, 4 live).
+No horizontal overflow, no clipped or overlapping text and no unexpected console errors in any shot.

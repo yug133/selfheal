@@ -69,6 +69,19 @@ function findTextProblems() {
     while (b && ["inline", "contents"].includes(getComputedStyle(b).display)) b = b.parentElement;
     return b;
   };
+  // The part of a text rect that is actually painted: cut to every scrolling ancestor (overflow auto/scroll),
+  // e.g. the evidence <pre> with max-height. Text scrolled out of view is not drawn over what follows it.
+  const visiblePart = (el, r) => {
+    let { left, top, right, bottom } = r;
+    for (let a = el; a && a !== document.documentElement; a = a.parentElement) {
+      const cs = getComputedStyle(a);
+      if (!/auto|scroll/.test(cs.overflowX + cs.overflowY)) continue;
+      const b = a.getBoundingClientRect();
+      left = Math.max(left, b.left); top = Math.max(top, b.top);
+      right = Math.min(right, b.right); bottom = Math.min(bottom, b.bottom);
+    }
+    return right - left > 1 && bottom - top > 1 ? { left, top, right, bottom, height: bottom - top } : null;
+  };
   const pieces = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
@@ -77,7 +90,7 @@ function findTextProblems() {
     if (!el || skip(el)) continue;
     const range = document.createRange();
     range.selectNodeContents(n);
-    for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) pieces.push({ el, r });
+    for (const r of range.getClientRects()) if (r.width > 1 && r.height > 1) pieces.push({ el, r, vis: visiblePart(el, r) });
   }
   const clipped = new Map();
   const note = (el, why) => clipped.has(el) || clipped.set(el, `${describe(el)}: ${why}`);
@@ -107,11 +120,11 @@ function findTextProblems() {
   for (let i = 0; i < pieces.length; i++) {
     for (let j = i + 1; j < pieces.length; j++) {
       const p = pieces[i], q = pieces[j];
-      if (p.el === q.el || p.el.contains(q.el) || q.el.contains(p.el)) continue;
-      const w = Math.min(p.r.right, q.r.right) - Math.max(p.r.left, q.r.left);
-      const h = Math.min(p.r.bottom, q.r.bottom) - Math.max(p.r.top, q.r.top);
+      if (!p.vis || !q.vis || p.el === q.el || p.el.contains(q.el) || q.el.contains(p.el)) continue;
+      const w = Math.min(p.vis.right, q.vis.right) - Math.max(p.vis.left, q.vis.left);
+      const h = Math.min(p.vis.bottom, q.vis.bottom) - Math.max(p.vis.top, q.vis.top);
       // line boxes of neighbouring lines may touch; only count real overlap of the glyph areas
-      if (w > 2 && h > 0.4 * Math.min(p.r.height, q.r.height)) {
+      if (w > 2 && h > 0.4 * Math.min(p.vis.height, q.vis.height)) {
         const key = `${describe(p.el)} <> ${describe(q.el)}`;
         if (!seen.has(key)) seen.add(key) && overlapping.push(`${key}: ${Math.round(w)}x${Math.round(h)}px`);
       }
