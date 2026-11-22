@@ -1,0 +1,11 @@
+fault/metric                    n  m  P(all new in range | same system)   median diff   permutation p
+crash-nginx detect_s           10  5        0.43                             +0.87 s       0.50
+crash-nginx recover_s          10  5        0.43                             +0.44 s       0.68
+crash-nginx downtime_s         10  5        0.43                             +0.39 s       0.70
+hang-backend detect_s          10  5        0.43                             +0.17 s       0.62
+hang-backend recover_s         10  5        0.43                             -0.54 s       0.63
+hang-backend downtime_s        10  5        0.43                             -1.15 s       0.13
+brute detect_s                  5  3        0.36                             -0.04 s       1.00
+brute recover_s                 5  3        0.36                             -1.99 s       0.51
+
+P(every metric passes the min-max rule | system unchanged) = 0.0008

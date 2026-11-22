@@ -1,0 +1,55 @@
+
+== crash-nginx
+  run 2 a: median   1.25  min   0.18  max   2.77   [0.81, 1.25, 1.26, 1.77, 2.12, 2.26, 2.77, 0.18, 0.56, 0.52]
+  run 2 b: median   3.58  min   3.10  max   3.95   [3.1, 3.12, 3.57, 3.5, 3.6, 3.91, 3.84, 3.87, 3.95, 3.44]
+  run 2 c: median   0.00  min   0.00  max   0.00   [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  run 2 d: median   0.54  min   0.12  max   1.61   [0.96, 1.0, 0.49, 0.56, 0.51, 0.15, 0.22, 1.25, 1.61, 0.12]
+  run 2 e: median   0.04  min   0.04  max   0.26   [0.05, 0.04, 0.04, 0.04, 0.05, 0.04, 0.05, 0.26, 0.05, 0.04]
+  run 2 f: median   2.60  min   1.34  max   2.99   [2.99, 2.96, 2.47, 2.4, 2.44, 2.81, 2.73, 1.49, 1.34, 2.84]
+  final a: median   1.52  min   0.40  max   2.43   [1.22, 2.31, 0.4, 1.52, 2.43]
+  final b: median   3.48  min   3.21  max   4.01   [3.21, 3.48, 3.78, 4.01, 3.45]
+  final c: median   0.00  min   0.00  max   0.00   [0.0, 0.0, 0.0, 0.0, 0.0]
+  final d: median   1.08  min   0.58  max   1.71   [0.86, 0.58, 1.3, 1.08, 1.71]
+  final e: median   0.06  min   0.05  max   0.07   [0.05, 0.06, 0.06, 0.07, 0.06]
+  final f: median   1.85  min   1.23  max   2.36   [2.09, 2.36, 1.64, 1.85, 1.23]
+  final #76: detect 4.43 = a 1.22 + b 3.21; claim d 0.86; downtime 5.42; attempts 1
+  final #77: detect 5.78 = a 2.31 + b 3.48; claim d 0.58; downtime 6.25; attempts 1
+  final #78: detect 4.18 = a 0.4 + b 3.78; claim d 1.3; downtime 5.47; attempts 1
+  final #79: detect 5.53 = a 1.52 + b 4.01; claim d 1.08; downtime 6.51; attempts 1
+  final #80: detect 5.88 = a 2.43 + b 3.45; claim d 1.71; downtime 7.63; attempts 1
+
+== hang-backend
+  run 2 a: median   0.85  min  -0.01  max   1.94   [1.27, 1.71, 0.18, 0.62, 1.09, 1.53, -0.01, 0.45, 1.94, 0.4]
+  run 2 b: median   6.12  min   6.04  max   7.08   [6.14, 6.13, 6.12, 6.11, 6.09, 6.09, 6.08, 7.08, 6.04, 7.02]
+  run 2 c: median   0.00  min   0.00  max   0.00   [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  run 2 d: median   1.35  min   0.15  max   1.95   [0.68, 0.75, 0.15, 0.23, 1.88, 1.56, 1.28, 1.95, 1.42, 1.95]
+  run 2 e: median   0.04  min   0.03  max   0.04   [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.03, 0.04, 0.04, 0.04]
+  run 2 f: median   1.71  min   1.21  max   2.08   [1.27, 1.21, 1.82, 1.73, 2.08, 1.4, 1.69, 2.01, 1.54, 2.01]
+  final a: median   1.12  min   0.31  max   1.91   [1.12, 1.52, 1.91, 0.31, 0.72]
+  final b: median   6.96  min   6.08  max   7.05   [6.12, 6.08, 7.05, 6.99, 6.96]
+  final c: median   0.00  min   0.00  max   0.00   [0.0, 0.0, 0.0, 0.0, 0.0]
+  final d: median   0.33  min   0.06  max   1.27   [1.27, 0.09, 0.06, 0.68, 0.33]
+  final e: median   0.06  min   0.05  max   0.07   [0.06, 0.06, 0.06, 0.07, 0.05]
+  final f: median   1.67  min   1.25  max   1.88   [1.67, 1.85, 1.88, 1.25, 1.62]
+  final #81: detect 7.24 = a 1.12 + b 6.12; claim d 1.27; downtime 8.71; attempts 1
+  final #82: detect 7.59 = a 1.52 + b 6.08; claim d 0.09; downtime 7.86; attempts 1
+  final #83: detect 8.96 = a 1.91 + b 7.05; claim d 0.06; downtime 9.08; attempts 1
+  final #84: detect 7.3 = a 0.31 + b 6.99; claim d 0.68; downtime 6.84; attempts 1
+  final #85: detect 7.68 = a 0.72 + b 6.96; claim d 0.33; downtime 6.86; attempts 1
+
+== brute
+  run 2 a: median -53.15  min -57.30  max   2.36   [2.36, -53.27, -57.3, -53.15, -52.75]
+  run 2 b: median  58.39  min   2.33  max  60.97   [2.33, 58.95, 60.97, 57.8, 58.39]
+  run 2 c: median   0.00  min   0.00  max   0.00   [0.0, 0.0, 0.0, 0.0, 0.0]
+  run 2 d: median   0.83  min   0.08  max   1.89   [0.67, 0.83, 1.76, 1.89, 0.08]
+  run 2 e: median   0.20  min   0.20  max   0.21   [0.2, 0.2, 0.2, 0.21, 0.2]
+  run 2 f: median  20.91  min  20.05  max  56.74   [20.13, 20.98, 20.05, 20.91, 56.74]
+  final a: median -55.84  min -56.80  max   2.44   [2.44, -55.84, -56.8]
+  final b: median  60.36  min   4.37  max  60.50   [4.37, 60.5, 60.36]
+  final c: median   0.00  min   0.00  max   0.00   [0.0, 0.0, 0.0]
+  final d: median   0.37  min   0.19  max   0.84   [0.37, 0.19, 0.84]
+  final e: median   0.22  min   0.22  max   0.23   [0.22, 0.22, 0.23]
+  final f: median  20.60  min  20.42  max  20.93   [20.42, 20.6, 20.93]
+  final #86: detect 6.81 = a 2.44 + b 4.37; claim d 0.37; downtime ; attempts 1
+  final #87: detect 4.66 = a -55.84 + b 60.5; claim d 0.19; downtime ; attempts 1
+  final #88: detect 3.56 = a -56.8 + b 60.36; claim d 0.84; downtime ; attempts 1

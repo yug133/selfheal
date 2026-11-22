@@ -90,6 +90,32 @@ The 6 `dashboard-check` rows of Nov 20 are only in `injections-after-ui-tests.cs
 - **`impeccable detect` on the rendered page** could not run (navigation times out: the page keeps an SSE stream
   open). `FC/phase6/impeccable-audit.md`.
 
+## Phase 5 – regression measurement (2026-11-22 09:30–09:55 UTC, fixed agent f1a38389)
+
+`FC/phase5/` : `report.txt` (report.py), `compare.txt` (vs run-2 min–max), `breakdown.txt` (stage durations from
+the DB), `stats.txt`, `trials.csv`, `injections.csv`, `watch-node1.csv`, `watch-app-node1.csv`, clock offsets
+`clock-before.txt` / `clock-after.txt` (node1 −62 → +8 ms, node2 +15 → +29 ms).
+A first attempt at 09:28 was aborted (`FC/phase5-aborted-0928/README.txt`): my start-time wait was computed in local
+time, so trial 1 started inside the node1/nginx breaker window and was (correctly) escalated (#75). Not used.
+
+Result: 13/13 automatic recoveries, cpu-spike 3/3 no incident, 0 false positives. **By the prompt's rule (every
+value inside the run-2 min–max) Phase 5 FAILS on 5 values**: crash downtime 7.63 (run 2: 3.90–6.76), hang detection
+8.96 (6.07–7.97), hang downtime 9.08 (6.79–9.05), brute detection 6.81 and 3.56 (3.67–5.68), brute fault→verified
+25.57 (25.67–62.65, i.e. faster).
+
+Cause (from `breakdown.txt`): no stage the code controls changed. Engine dispatch 0.00 s in both runs, restart
+0.04–0.07 s, verification 1.2–2.4 s (run 2: 1.2–3.0 s). The out-of-range values come from two random phases that
+the design bounds: fault → first unhealthy report (0–3 s, agent report interval) and dispatch → claim (0–2 s, poll
+interval), plus the 6.1 s / 7.0 s persistence modes for hangs (both present in run 2) and hydra's attempt timing
+(brute values fall on both sides). E.g. #80 = a 2.43 s + d 1.71 s together; run 2 had a ≤ 2.77, d ≤ 1.61, never both.
+Clock offset changes (< 0.1 s) cannot explain it. Not a regression → nothing fixed, nothing re-run.
+
+Why the criterion itself is the problem (`stats.txt`): if run 2 and the new run come from the same system, the
+chance that all 5 new values land inside the range of 10 old ones is 10·9/(15·14) = 0.43 per metric (0.36 for
+brute, 3 vs 5); over the 8 metrics the chance that an **unchanged** system passes is 0.0008. Permutation tests on
+the medians: p = 0.13–1.00 for every metric, i.e. no detectable difference from run 2. Raised with the user
+before going on; the rule was not changed.
+
 ## Test infrastructure changes (no effect on the system under test)
 - `experiments/inject.sh`: `INJECT_LOG` override (default unchanged) so new runs never append to the run-2
   `results/injections.csv` (commit `2179372`).

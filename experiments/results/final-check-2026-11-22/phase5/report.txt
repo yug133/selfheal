@@ -1,0 +1,22 @@
+
+16 trials -> results/final-check-2026-11-22/phase5/trials.csv
+
+fault         label     n  detected  as expected  detection s / recovery s / downtime s
+crash-nginx   auto      5         5            5
+                detection : mean 5.16 | median 5.53 | min 4.18 | max 5.88
+                recovery  : mean 8.16 | median 8.53 | min 7.18 | max 8.88
+                downtime  : mean 6.26 | median 6.25 | min 5.42 | max 7.63
+                service back within 60 s (watcher): 5/5
+hang-backend  auto      5         5            5
+                detection : mean 7.75 | median 7.59 | min 7.24 | max 8.96
+                recovery  : mean 9.96 | median 9.69 | min 9.30 | max 10.96
+                downtime  : mean 7.87 | median 7.86 | min 6.84 | max 9.08
+                service back within 60 s (watcher): 5/5
+brute         auto      3         3            3
+                detection : mean 5.01 | median 4.66 | min 3.56 | max 6.81
+                recovery  : mean 26.35 | median 25.67 | min 25.57 | max 27.81
+cpu-spike     auto      3         0            3
+                detection : -
+
+Recovery success rate: 13/13 = 100% (eligible = trials whose policy allows automatic recovery)
+False positives (incidents no injected fault explains): 0

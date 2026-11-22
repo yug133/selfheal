@@ -1,2 +1,17 @@
 fault,node,label,injected_at
 crash-nginx,node1,auto,2026-11-22T09:30:39.807+00:00
+crash-nginx,node1,auto,2026-11-22T09:32:35.487+00:00
+crash-nginx,node1,auto,2026-11-22T09:34:31.129+00:00
+crash-nginx,node1,auto,2026-11-22T09:36:26.816+00:00
+crash-nginx,node1,auto,2026-11-22T09:38:22.501+00:00
+hang-backend,node1,auto,2026-11-22T09:40:18.174+00:00
+hang-backend,node1,auto,2026-11-22T09:42:13.866+00:00
+hang-backend,node1,auto,2026-11-22T09:44:09.535+00:00
+hang-backend,node1,auto,2026-11-22T09:46:05.225+00:00
+hang-backend,node1,auto,2026-11-22T09:48:00.880+00:00
+brute,node1,auto,2026-11-22T09:49:56.797+00:00
+brute,node1,auto,2026-11-22T09:51:02.963+00:00
+brute,node1,auto,2026-11-22T09:52:09.081+00:00
+cpu-spike,node2,auto,2026-11-22T09:53:15.215+00:00
+cpu-spike,node2,auto,2026-11-22T09:53:55.682+00:00
+cpu-spike,node2,auto,2026-11-22T09:54:36.321+00:00

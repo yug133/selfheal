@@ -39,3 +39,27 @@ INFO:     Uvicorn running on http://192.168.122.1:8001 (Press CTRL+C to quit)
 2026-11-22 14:59:44,243 INFO selfheal.engine: incident 75 resolved: Condition cleared after escalation (fixed manually or transient).
 2026-11-22 15:00:44,266 INFO selfheal.engine: incident 76 opened: SERVICE_FAILED nginx on node1
 2026-11-22 15:00:47,261 INFO selfheal.engine: incident 76 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 15:02:41,294 INFO selfheal.engine: incident 77 opened: SERVICE_FAILED nginx on node1
+2026-11-22 15:02:44,299 INFO selfheal.engine: incident 77 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 15:04:35,338 INFO selfheal.engine: incident 78 opened: SERVICE_FAILED nginx on node1
+2026-11-22 15:04:38,323 INFO selfheal.engine: incident 78 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 15:06:32,366 INFO selfheal.engine: incident 79 opened: SERVICE_FAILED nginx on node1
+2026-11-22 15:06:35,370 INFO selfheal.engine: incident 79 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 15:08:28,394 INFO selfheal.engine: incident 80 opened: SERVICE_FAILED nginx on node1
+2026-11-22 15:08:31,398 INFO selfheal.engine: incident 80 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 15:10:25,442 INFO selfheal.engine: incident 81 opened: APP_UNHEALTHY demo-backend on node1
+2026-11-22 15:10:28,435 INFO selfheal.engine: incident 81 resolved: Recovered automatically. Verified: HTTP checks ['app'] pass again from the controller.
+2026-11-22 15:12:21,505 INFO selfheal.engine: incident 82 opened: APP_UNHEALTHY demo-backend on node1
+2026-11-22 15:12:23,477 INFO selfheal.engine: incident 82 resolved: Recovered automatically. Verified: HTTP checks ['app'] pass again from the controller.
+2026-11-22 15:14:18,519 INFO selfheal.engine: incident 83 opened: APP_UNHEALTHY demo-backend on node1
+2026-11-22 15:14:20,520 INFO selfheal.engine: incident 83 resolved: Recovered automatically. Verified: HTTP checks ['app'] pass again from the controller.
+2026-11-22 15:16:12,554 INFO selfheal.engine: incident 84 opened: APP_UNHEALTHY demo-backend on node1
+2026-11-22 15:16:14,553 INFO selfheal.engine: incident 84 resolved: Recovered automatically. Verified: HTTP checks ['app'] pass again from the controller.
+2026-11-22 15:18:08,581 INFO selfheal.engine: incident 85 opened: APP_UNHEALTHY demo-backend on node1
+2026-11-22 15:18:10,588 INFO selfheal.engine: incident 85 resolved: Recovered automatically. Verified: HTTP checks ['app'] pass again from the controller.
+2026-11-22 15:20:03,619 INFO selfheal.engine: incident 86 opened: SSH_BRUTEFORCE 192.168.122.12 on node1
+2026-11-22 15:20:24,634 INFO selfheal.engine: incident 86 resolved: Recovered automatically. Verified: no new failed logins from 192.168.122.12 in the 20s after the block (last at 15:20:12).
+2026-11-22 15:21:07,639 INFO selfheal.engine: incident 87 opened: SSH_BRUTEFORCE 192.168.122.12 on node1
+2026-11-22 15:21:28,651 INFO selfheal.engine: incident 87 resolved: Recovered automatically. Verified: no new failed logins from 192.168.122.12 in the 20s after the block (last at 15:21:18).
+2026-11-22 15:22:12,666 INFO selfheal.engine: incident 88 opened: SSH_BRUTEFORCE 192.168.122.12 on node1
+2026-11-22 15:22:34,671 INFO selfheal.engine: incident 88 resolved: Recovered automatically. Verified: no new failed logins from 192.168.122.12 in the 20s after the block (last at 15:22:24).

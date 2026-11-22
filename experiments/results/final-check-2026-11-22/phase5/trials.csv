@@ -1,0 +1,17 @@
+fault,node,label,injected_at,incident,type,detect_s,recover_s,attempts,outcome,expected,as_expected,downtime_s
+crash-nginx,node1,auto,2026-11-22T09:30:39.807+00:00,76,SERVICE_FAILED,4.43,7.43,1,auto-recovered,auto-recovered,True,5.42
+crash-nginx,node1,auto,2026-11-22T09:32:35.487+00:00,77,SERVICE_FAILED,5.78,8.79,1,auto-recovered,auto-recovered,True,6.25
+crash-nginx,node1,auto,2026-11-22T09:34:31.129+00:00,78,SERVICE_FAILED,4.18,7.18,1,auto-recovered,auto-recovered,True,5.47
+crash-nginx,node1,auto,2026-11-22T09:36:26.816+00:00,79,SERVICE_FAILED,5.53,8.53,1,auto-recovered,auto-recovered,True,6.51
+crash-nginx,node1,auto,2026-11-22T09:38:22.501+00:00,80,SERVICE_FAILED,5.88,8.88,1,auto-recovered,auto-recovered,True,7.63
+hang-backend,node1,auto,2026-11-22T09:40:18.174+00:00,81,APP_UNHEALTHY,7.24,10.24,1,auto-recovered,auto-recovered,True,8.71
+hang-backend,node1,auto,2026-11-22T09:42:13.866+00:00,82,APP_UNHEALTHY,7.59,9.59,1,auto-recovered,auto-recovered,True,7.86
+hang-backend,node1,auto,2026-11-22T09:44:09.535+00:00,83,APP_UNHEALTHY,8.96,10.96,1,auto-recovered,auto-recovered,True,9.08
+hang-backend,node1,auto,2026-11-22T09:46:05.225+00:00,84,APP_UNHEALTHY,7.3,9.3,1,auto-recovered,auto-recovered,True,6.84
+hang-backend,node1,auto,2026-11-22T09:48:00.880+00:00,85,APP_UNHEALTHY,7.68,9.69,1,auto-recovered,auto-recovered,True,6.86
+brute,node1,auto,2026-11-22T09:49:56.797+00:00,86,SSH_BRUTEFORCE,6.81,27.81,1,auto-recovered,auto-recovered,True,
+brute,node1,auto,2026-11-22T09:51:02.963+00:00,87,SSH_BRUTEFORCE,4.66,25.67,1,auto-recovered,auto-recovered,True,
+brute,node1,auto,2026-11-22T09:52:09.081+00:00,88,SSH_BRUTEFORCE,3.56,25.57,1,auto-recovered,auto-recovered,True,
+cpu-spike,node2,auto,2026-11-22T09:53:15.215+00:00,,,,,,no incident (correct),no incident,True,
+cpu-spike,node2,auto,2026-11-22T09:53:55.682+00:00,,,,,,no incident (correct),no incident,True,
+cpu-spike,node2,auto,2026-11-22T09:54:36.321+00:00,,,,,,no incident (correct),no incident,True,
