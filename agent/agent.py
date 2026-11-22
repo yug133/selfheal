@@ -198,12 +198,32 @@ class Agent:
             st = self.service_state(target, with_diagnostics=False)
             out = (out + f"\npost-action state: {st['active']}/{st['sub']}").strip()
             ok = code == 0 and st["active"] == "active"
+            if not ok:
+                cause = self.start_error(target, started)
+                if cause:  # last line: the controller quotes it in the incident note
+                    out += f"\n{cause}"
         else:  # block_ip
             code, out = run([SUDO, "-n", BLOCK_IP, target], timeout=timeout)
             ok = code == 0
         log.info("job %s %s %s -> exit %s", job["id"][:8], action, target, code)
         return {"status": "succeeded" if ok else "failed", "exit_code": code, "output": out[-4000:],
                 "started_at": iso(started), "finished_at": iso(utcnow())}
+
+    def start_error(self, name: str, since: datetime) -> str | None:
+        """First error line the unit's own processes logged since `since`. systemctl only says
+        "see journalctl", so without this the real cause (e.g. nginx's [emerg] config error) never
+        reaches the controller. The first error is the cause; later lines are consequences."""
+        unit = name if "." in name else f"{name}.service"
+        since_s = since.astimezone().strftime("%Y-%m-%d %H:%M:%S")
+        for _ in range(3):  # journald may not have written the lines yet
+            _, jout = run([JOURNALCTL, f"_SYSTEMD_UNIT={unit}", "--since", since_s, "--no-pager", "-o", "cat"],
+                          timeout=5)
+            errs = [line for line in jout.splitlines()
+                    if any(w in line.lower() for w in ("emerg", "alert", "crit", "error", "fatal", "fail"))]
+            if errs:
+                return errs[0][:300]
+            time.sleep(0.3)
+        return None
 
     def poll_jobs(self):
         resp = self.call("GET", "/api/v1/agents/jobs") or {}
