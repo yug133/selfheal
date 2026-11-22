@@ -1,0 +1,199 @@
+.block-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+.empty-note {
+  color: var(--ink-2);
+  padding: var(--space-3) 0;
+}
+
+.nodes__table {
+  table-layout: fixed;
+}
+.nodes__table thead th:nth-child(1) { width: 7.5rem; }
+.nodes__table thead th:nth-child(2) { width: 6.5rem; }
+.nodes__table thead th:nth-child(3) { width: 5.5rem; }
+.nodes__table thead th:nth-child(4),
+.nodes__table thead th:nth-child(5),
+.nodes__table thead th:nth-child(6) { width: 5.6rem; }
+.nodes__table th.nodes__trend-h {
+  font-weight: 600;
+  white-space: normal;
+}
+.nodes__main td,
+.nodes__main th {
+  border-bottom: 0;
+  padding-top: var(--space-3);
+  vertical-align: top;
+}
+.nodes__name {
+  display: grid;
+  text-align: left;
+  font-weight: 600;
+  font-size: var(--fs-md);
+  white-space: nowrap;
+}
+.nodes__ip {
+  color: var(--ink-2);
+  font-weight: 400;
+  font-size: var(--fs-xs);
+}
+.nodes__main .num {
+  white-space: nowrap;
+}
+.nodes__meter-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nodes__bar {
+  display: inline-block;
+  width: 28px;
+  height: 6px;
+  background: var(--rule);
+  position: relative;
+}
+.nodes__bar > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--ink-2);
+}
+.nodes__val {
+  min-width: 3.4em;
+  display: inline-block;
+}
+.nodes__meter.is-high .nodes__val {
+  color: var(--fail);
+  font-weight: 700;
+}
+.nodes__meter.is-high .nodes__bar > span {
+  background: var(--fail);
+}
+.nodes__meter.is-stale-val,
+.is-offline .nodes__main .live-value {
+  color: var(--ink-2);
+}
+.is-offline .nodes__bar > span {
+  background: var(--ink-3);
+}
+.nodes__none {
+  font-style: italic;
+  color: var(--ink-2);
+}
+.nodes__trend {
+  min-width: 0;
+  padding-top: var(--space-2) !important;
+}
+.nodes__detail td {
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+  font-stretch: var(--wd-normal);
+}
+.nodes__node:last-child .nodes__detail td {
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+.nodes__group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-4);
+  margin-right: var(--space-6);
+}
+.nodes__group-label {
+  color: var(--ink-2);
+  font-stretch: var(--wd-condensed);
+}
+.nodes__item {
+  white-space: nowrap;
+}
+.nodes__item-name {
+  font-weight: 500;
+}
+.nodes__stale-note {
+  color: var(--ink-2);
+  font-style: italic;
+}
+.is-offline .nodes__group--services .mark__text {
+  opacity: 0.75;
+}
+
+/* Narrow screens: each node becomes a stacked block; labels move inline. */
+@media (max-width: 720px) {
+  .nodes__table,
+  .nodes__table tbody,
+  .nodes__table tr,
+  .nodes__table td,
+  .nodes__table th {
+    display: block;
+  }
+  .nodes__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .nodes__node {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .nodes__main {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px var(--space-3);
+  }
+  .nodes__main td[data-label="Last report"] {
+    grid-column: span 2;
+  }
+  .nodes__bar {
+    display: none;
+  }
+  .nodes__val {
+    min-width: 0;
+  }
+  .nodes__main td,
+  .nodes__main th {
+    padding: 0;
+  }
+  .nodes__name {
+    grid-column: 1 / -1;
+    display: flex !important;
+    gap: var(--space-2);
+    align-items: baseline;
+  }
+  .nodes__main td.num {
+    text-align: left;
+  }
+  .nodes__main td[data-label]::before {
+    content: attr(data-label);
+    color: var(--ink-2);
+    font-stretch: var(--wd-condensed);
+    margin-right: var(--space-2);
+  }
+  .nodes__main td[data-label="State"]::before {
+    content: none;
+  }
+  .nodes__trend {
+    grid-column: 1 / -1;
+    padding-top: var(--space-2) !important;
+  }
+  .nodes__trend[data-label]::before {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .nodes__detail td {
+    padding: var(--space-2) 0 0;
+    border: 0 !important;
+  }
+  .nodes__group {
+    display: flex;
+    margin: 0 0 var(--space-1);
+  }
+  .nodes__item {
+    white-space: normal;
+  }
+}

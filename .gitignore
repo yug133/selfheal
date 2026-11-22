@@ -1,0 +1,16 @@
+# secrets (config.json holds only token hashes, but it is per-lab state)
+controller/config.json
+# databases
+*.db
+*.db-*
+# environments / build output
+.venv/
+node_modules/
+dist/
+__pycache__/
+# experiment data: run-1/run-2 files stay out of git (backed up separately);
+# the final-check folders are committed as evidence
+experiments/results/*
+!experiments/results/final-check-*/
+# regenerated screenshots (48 MB); report.json is kept
+controller/web/screenshots/*.png

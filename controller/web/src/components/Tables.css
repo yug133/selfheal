@@ -1,0 +1,147 @@
+.jobs__node {
+  color: var(--ink-2);
+}
+.jobs__id {
+  display: block;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+.jobs__out-h {
+  width: 38%;
+}
+.jobs__out .log__pre,
+.audit__details .log__pre {
+  font-size: var(--fs-xs);
+  padding: 4px 8px;
+}
+.none {
+  color: var(--ink-2);
+  font-style: italic;
+}
+.audit__event {
+  white-space: nowrap;
+}
+.audit__details-h {
+  width: 50%;
+}
+.details {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.details__inline {
+  line-height: 1.5;
+}
+.details__pair {
+  margin-right: var(--space-3);
+}
+.details__k {
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+}
+.details__v {
+  font-size: var(--fs-xs);
+  overflow-wrap: anywhere;
+}
+.details__long {
+  display: grid;
+  gap: 1px;
+}
+.details__raw {
+  font-size: var(--fs-xs);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+.filters__field {
+  display: grid;
+  gap: 2px;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+}
+.filters select,
+.filters input {
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-sm);
+}
+.filters input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+.filters__search input {
+  width: 16rem;
+  max-width: 100%;
+}
+
+/* Narrow screens: each table row becomes a short stack of label/value lines. */
+@media (max-width: 720px) {
+  .stack-sm thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .stack-sm,
+  .stack-sm tbody,
+  .stack-sm tr,
+  .stack-sm td {
+    display: block;
+  }
+  .stack-sm tr {
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .stack-sm td {
+    display: grid;
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 1px 0;
+    border: 0;
+    text-align: left !important;
+  }
+  .stack-sm td::before {
+    content: attr(data-label);
+    color: var(--ink-2);
+    font-family: var(--font-ui);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+  }
+  .stack-sm td:empty {
+    display: none;
+  }
+  /* The job id is its own labelled row ("Job"), on the cell's label/value columns. */
+  .stack-sm .jobs__id {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  .stack-sm .jobs__id::before {
+    content: attr(data-label);
+    color: var(--ink-2);
+    font-family: var(--font-ui);
+    font-size: var(--fs-xs);
+  }
+  .stack-sm .jobs__id-word {
+    display: none;
+  }
+  .filters__field,
+  .filters__search input,
+  .filters select {
+    width: 100%;
+  }
+  .filters__field {
+    flex: 1 1 40%;
+  }
+}

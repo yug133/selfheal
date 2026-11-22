@@ -1,0 +1,96 @@
+/* Design tokens. Colour is used for status only; there is no accent hue.
+   Contrast (WCAG) measured against --bg / --surface; see the design brief. */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f3f5f4;
+  --surface: #ffffff;
+  --code-bg: #eef1ef;
+  --ink: #1e2226;
+  --ink-2: #565e66;
+  --ink-3: #7a828a; /* non-text only: rules, axes, stale marks */
+  --rule: #d6dbd8;
+  --rule-strong: #a7aeaa;
+
+  --ok: #2d6a47;
+  --attn: #8a5300;
+  --attn-fill: #f0b93a;
+  --fail: #b42318;
+  --prog: #1f5aa6;
+  --on-strong: #ffffff; /* text on --fail / --prog / --ink fills */
+
+  --focus: var(--ink);
+
+  /* Type: Archivo (variable weight + width) for the UI, IBM Plex Mono for machine text. */
+  --font-ui: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Scale (px): 12 / 13 / 14 / 16 / 20 / 28 */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.875rem;
+  --fs-lg: 1rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.75rem;
+
+  --wd-condensed: 87.5%;
+  --wd-normal: 100%;
+  --wd-expanded: 112.5%;
+
+  --gutter: 32px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-control: 4px; /* buttons and inputs only; layout has no radius */
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 16px;
+  }
+}
+
+/* Dark: follows the OS unless the user chose light; or forced with data-theme="dark". */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1a1e22;
+    --surface: #22272c;
+    --code-bg: #1a1e22;
+    --ink: #e3e6e8;
+    --ink-2: #a0a8af;
+    --ink-3: #7f878e;
+    --rule: #353b41;
+    --rule-strong: #59616a;
+    --ok: #74c496;
+    --attn: #e5ae45;
+    --attn-fill: #e5ae45;
+    --fail: #f27b70;
+    --prog: #80aaea;
+    --on-strong: #1a1e22;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1a1e22;
+  --surface: #22272c;
+  --code-bg: #1a1e22;
+  --ink: #e3e6e8;
+  --ink-2: #a0a8af;
+  --ink-3: #7f878e;
+  --rule: #353b41;
+  --rule-strong: #59616a;
+  --ok: #74c496;
+  --attn: #e5ae45;
+  --attn-fill: #e5ae45;
+  --fail: #f27b70;
+  --prog: #80aaea;
+  --on-strong: #1a1e22;
+}

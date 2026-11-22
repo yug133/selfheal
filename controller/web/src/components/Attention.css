@@ -1,0 +1,176 @@
+/* ------------------------------------------------------------ open incidents */
+.attention--open {
+  --track-bg: var(--surface);
+  background: var(--surface);
+  padding: var(--space-5) var(--gutter) var(--space-6);
+  margin: 0 calc(-1 * var(--gutter));
+  border-bottom: 1px solid var(--rule);
+}
+.attention__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-4);
+}
+.attention__title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-stretch: var(--wd-expanded);
+}
+.attention__list {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.iblock {
+  --tone: var(--prog);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "state  open"
+    "head   action"
+    "meta   action"
+    "body   body"
+    "track  track";
+  column-gap: var(--space-6);
+  row-gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 3px solid var(--tone);
+}
+.iblock--fail { --tone: var(--fail); }
+.iblock--attn { --tone: var(--attn); }
+.iblock--progress { --tone: var(--prog); border-top-width: 2px; }
+
+/* While confirming, the confirmation gets the full width under the headline. */
+.iblock:has(.approve__confirm) {
+  grid-template-areas:
+    "state  open"
+    "head   head"
+    "action action"
+    "meta   meta"
+    "body   body"
+    "track  track";
+}
+
+.iblock__state { grid-area: state; }
+.iblock__open {
+  grid-area: open;
+  justify-self: end;
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+}
+.iblock__open-num {
+  color: var(--ink);
+  font-weight: 650;
+  font-size: var(--fs-lg);
+}
+.iblock__headline {
+  grid-area: head;
+  font-size: var(--fs-2xl);
+  font-weight: 750;
+  font-stretch: var(--wd-expanded);
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  max-width: 34ch;
+}
+.iblock__headline--quiet {
+  font-size: var(--fs-xl);
+  font-weight: 650;
+  max-width: 60ch;
+}
+.iblock__action {
+  grid-area: action;
+  align-self: start;
+}
+.iblock__meta {
+  grid-area: meta;
+  color: var(--ink-2);
+}
+.iblock__body {
+  grid-area: body;
+  display: grid;
+  gap: var(--space-2);
+  max-width: 110ch;
+}
+.iblock__now {
+  font-size: var(--fs-lg);
+  max-width: 75ch;
+}
+.iblock__obs {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+.iblock__err {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-1);
+}
+.iblock__err figcaption {
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.iblock__track {
+  grid-area: track;
+  margin-top: var(--space-4);
+  max-width: 1100px;
+}
+
+/* One orchestrated moment: a new incident opens out and its mark pulses twice. */
+.iblock.is-new {
+  animation: iblock-arrive 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.iblock.is-new .iblock__state .shape {
+  animation: mark-pulse 700ms ease-in-out 2;
+}
+@keyframes iblock-arrive {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes mark-pulse {
+  50% { transform: scale(1.6); }
+}
+
+@media (max-width: 720px) {
+  .iblock,
+  .iblock:has(.approve__confirm) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "state  open"
+      "head   head"
+      "action action"
+      "meta   meta"
+      "body   body"
+      "track  track";
+  }
+  .iblock__headline { font-size: var(--fs-xl); }
+  .iblock__now { font-size: var(--fs-md); }
+  .iblock .approve--end { justify-items: start; text-align: left; }
+}
+
+/* ------------------------------------------------------------ all clear */
+.attention--clear {
+  padding: var(--space-5) 0 var(--space-5);
+  border-bottom: 1px solid var(--rule);
+}
+.allclear__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  font-stretch: var(--wd-expanded);
+}
+.attention--attn .allclear__title { color: var(--attn); }
+.allclear__detail {
+  margin-top: var(--space-1);
+  font-size: var(--fs-lg);
+  max-width: 80ch;
+}
+.allclear__last {
+  margin-top: var(--space-2);
+  color: var(--ink-2);
+}

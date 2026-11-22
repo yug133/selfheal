@@ -1,0 +1,29 @@
+.mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  white-space: nowrap;
+}
+.mark .shape {
+  flex: none;
+  align-self: center;
+  position: relative;
+  top: -0.02em;
+}
+.mark--lg {
+  font-size: var(--fs-md);
+}
+
+.shape--ok { fill: var(--ink-2); stroke: var(--ink-2); }
+.shape--nodata { fill: none; stroke: var(--ink-3); }
+.shape--offline { fill: none; stroke: var(--fail); }
+.shape--progress { fill: var(--prog); stroke: var(--prog); }
+.shape--attn { fill: var(--attn-fill); stroke: var(--attn); stroke-width: 0.8; }
+.shape--fail { fill: var(--fail); stroke: var(--fail); }
+
+.mark--ok .mark__text { font-weight: 400; }
+.mark--nodata .mark__text { font-style: italic; color: var(--ink-2); }
+.mark--offline .mark__text { font-weight: 700; color: var(--fail); }
+.mark--progress .mark__text { font-weight: 550; color: var(--prog); }
+.mark--attn .mark__text { font-weight: 650; color: var(--attn); }
+.mark--fail .mark__text { font-weight: 700; color: var(--fail); }

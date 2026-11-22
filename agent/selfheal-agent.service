@@ -1,0 +1,20 @@
+[Unit]
+Description=Self-Healing Infrastructure Manager - node agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=selfheal
+Group=selfheal
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /opt/selfheal-agent/agent.py
+# systemd keeps the agent itself alive if it crashes (a clean 'systemctl stop' is respected).
+Restart=on-failure
+RestartSec=5
+# Hardening that does not interfere with the sudo-based recovery actions.
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

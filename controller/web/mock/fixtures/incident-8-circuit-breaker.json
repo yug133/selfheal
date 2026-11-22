@@ -1,0 +1,62 @@
+{
+ "_comment": "Synthetic, not captured: the circuit-breaker case of `inject.sh crash-nginx node2` run four times ~50 s apart (README demo step 7). Strings follow engine.py escalate()/plan() exactly; breaker_threshold 3, breaker_window_s 300 from config.example.json. Incidents 5-7 (the three automatic recoveries) are built in mock/world.ts.",
+ "incident": {
+  "id": 8,
+  "node": "node2",
+  "type": "SERVICE_FAILED",
+  "target": "nginx",
+  "severity": "high",
+  "status": "ESCALATED",
+  "first_bad_at": "2026-11-20T07:05:49.120+00:00",
+  "detected_at": "2026-11-20T07:05:51.010+00:00",
+  "updated_at": "2026-11-20T07:05:51.018+00:00",
+  "action_started_at": null,
+  "verified_at": null,
+  "resolved_at": null,
+  "observation": "nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).",
+  "diagnosis": "Likely cause: the main process was killed by a signal (a crash or kill -9).",
+  "diagnostics": "{\"unit\": {\"active\": \"failed\", \"sub\": \"failed\", \"result\": \"signal\", \"exec_main_status\": \"9\", \"main_pid\": 0, \"n_restarts\": \"0\"}, \"journal_tail\": [\"2026-11-20T07:05:47.902+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL\"]}",
+  "action": "restart_service",
+  "attempts": 0,
+  "next_action_at": null,
+  "verify_deadline": null,
+  "approved_by": null,
+  "note": "Escalated to administrator. Circuit breaker open: 3 automatic recoveries of nginx on node2 in the last 300s. A human should find the root cause.",
+  "resolution": null
+ },
+ "evidence": {
+  "unit": {
+   "active": "failed",
+   "sub": "failed",
+   "result": "signal",
+   "exec_main_status": "9",
+   "main_pid": 0,
+   "n_restarts": "0"
+  },
+  "journal_tail": [
+   "2026-11-20T07:05:47.902+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL"
+  ]
+ },
+ "jobs": [],
+ "audit": [
+  {
+   "id": 61,
+   "ts": "2026-11-20T07:05:51.013+00:00",
+   "actor": "engine",
+   "node": "node2",
+   "incident_id": 8,
+   "event": "incident_opened",
+   "details": "{\"type\": \"SERVICE_FAILED\", \"target\": \"nginx\", \"observation\": \"nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).\"}"
+  },
+  {
+   "id": 62,
+   "ts": "2026-11-20T07:05:51.018+00:00",
+   "actor": "engine",
+   "node": "node2",
+   "incident_id": 8,
+   "event": "incident_escalated",
+   "details": "{\"reason\": \"Circuit breaker open: 3 automatic recoveries of nginx on node2 in the last 300s. A human should find the root cause.\"}"
+  }
+ ],
+ "can_approve": true
+}

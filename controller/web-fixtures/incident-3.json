@@ -1,0 +1,59 @@
+{
+    "incident": {
+        "id": 3,
+        "node": "node1",
+        "type": "SERVICE_STOPPED",
+        "target": "nginx",
+        "severity": "medium",
+        "status": "AWAITING_APPROVAL",
+        "first_bad_at": "2026-11-20T07:02:24.948+00:00",
+        "detected_at": "2026-11-20T07:02:26.679+00:00",
+        "updated_at": "2026-11-20T07:03:08.696+00:00",
+        "action_started_at": null,
+        "verified_at": null,
+        "resolved_at": null,
+        "observation": "nginx: ActiveState=inactive, SubState=dead, Result=success, exit status=0 (29 consecutive reports).",
+        "diagnosis": "The unit is inactive with Result=success: it was stopped cleanly, which usually means an administrator or another unit stopped it on purpose. Restarting it automatically could undo a deliberate action, so policy requires approval.",
+        "diagnostics": "{\"unit\": {\"active\": \"inactive\", \"sub\": \"dead\", \"result\": \"success\", \"exec_main_status\": \"0\", \"main_pid\": 0, \"n_restarts\": \"0\"}, \"journal_tail\": []}",
+        "action": "restart_service",
+        "attempts": 0,
+        "next_action_at": null,
+        "verify_deadline": null,
+        "approved_by": null,
+        "note": "Policy requires administrator approval before 'restart_service nginx'.",
+        "resolution": null
+    },
+    "evidence": {
+        "unit": {
+            "active": "inactive",
+            "sub": "dead",
+            "result": "success",
+            "exec_main_status": "0",
+            "main_pid": 0,
+            "n_restarts": "0"
+        },
+        "journal_tail": []
+    },
+    "jobs": [],
+    "audit": [
+        {
+            "id": 23,
+            "ts": "2026-11-20T07:02:26.681+00:00",
+            "actor": "engine",
+            "node": "node1",
+            "incident_id": 3,
+            "event": "incident_opened",
+            "details": "{\"type\": \"SERVICE_STOPPED\", \"target\": \"nginx\", \"observation\": \"nginx: ActiveState=inactive, SubState=dead, Result=success, exit status=0 (2 consecutive reports).\"}"
+        },
+        {
+            "id": 25,
+            "ts": "2026-11-20T07:02:26.687+00:00",
+            "actor": "engine",
+            "node": "node1",
+            "incident_id": 3,
+            "event": "approval_required",
+            "details": "{\"action\": \"restart_service\", \"target\": \"nginx\"}"
+        }
+    ],
+    "can_approve": true
+}

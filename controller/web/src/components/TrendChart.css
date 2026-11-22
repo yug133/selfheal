@@ -1,0 +1,89 @@
+.trend {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.trend svg {
+  display: block;
+  overflow: visible;
+}
+.trend__grid {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+.trend__axis {
+  stroke: var(--ink-3);
+  stroke-width: 1;
+}
+.trend__label {
+  fill: var(--ink-2);
+  font-family: var(--font-ui);
+  font-stretch: var(--wd-condensed);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+.trend__cpu,
+.trend__mem {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.trend__cpu {
+  stroke: var(--ink);
+}
+.trend__mem {
+  stroke: var(--ink-2);
+  stroke-dasharray: 3 2;
+}
+.trend__dot-cpu { fill: var(--ink); }
+.trend__dot-mem { fill: var(--ink-2); }
+.trend__gap-line {
+  stroke: var(--ink-3);
+  stroke-width: 0.8;
+}
+.trend__gap {
+  opacity: 0.8;
+}
+.trend__gap-text {
+  font-style: italic;
+  paint-order: stroke;
+  stroke: var(--bg);
+  stroke-width: 4px;
+}
+.trend__cursor line {
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+.trend__cursor-cpu { fill: var(--ink); stroke: var(--bg); stroke-width: 1.5; }
+.trend__cursor-mem { fill: var(--bg); stroke: var(--ink-2); stroke-width: 1.5; }
+.trend__tip {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  z-index: 5;
+  padding: 4px 8px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 2px;
+}
+.trend__empty {
+  position: absolute;
+  left: 40px;
+  top: 10px;
+  font-size: var(--fs-xs);
+  color: var(--ink-2);
+  font-style: italic;
+}
+.trend-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+}
+.trend-key svg + svg,
+.trend-key svg:not(:first-child) {
+  margin-left: 6px;
+}

@@ -1,0 +1,129 @@
+{
+    "incident": {
+        "id": 2,
+        "node": "node1",
+        "type": "APP_UNHEALTHY",
+        "target": "demo-backend",
+        "severity": "high",
+        "status": "RESOLVED",
+        "first_bad_at": "2026-11-20T07:01:43.635+00:00",
+        "detected_at": "2026-11-20T07:01:45.670+00:00",
+        "updated_at": "2026-11-20T07:01:47.672+00:00",
+        "action_started_at": "2026-11-20T07:01:45.670+00:00",
+        "verified_at": "2026-11-20T07:01:47.670+00:00",
+        "resolved_at": "2026-11-20T07:01:47.670+00:00",
+        "observation": "HTTP check 'app' (http://127.0.0.1:18082/app/) failed 2 times in a row (last: HTTP 504) while systemd reports nginx, demo-backend as active.",
+        "diagnosis": "Likely cause: the services are running but the application is not answering correctly (a hung or overloaded upstream). systemd cannot see this state. Recovery target: demo-backend.",
+        "diagnostics": "{\"probe\": {\"consecutive_ok\": 0, \"consecutive_fail\": 2, \"ok\": false, \"code\": 504, \"error\": null, \"started\": \"2026-11-20T07:01:45.639+00:00\", \"at\": \"2026-11-20T07:01:45.660+00:00\", \"latency_ms\": 21, \"last_ok\": \"2026-11-20T07:01:41.657+00:00\", \"first_fail\": \"2026-11-20T07:01:43.635+00:00\"}, \"services\": {\"nginx\": {\"active\": \"active\", \"sub\": \"running\", \"result\": \"success\", \"exec_main_status\": \"0\", \"main_pid\": 100, \"n_restarts\": \"0\", \"diagnostics\": []}, \"demo-backend\": {\"active\": \"active\", \"sub\": \"running\", \"result\": \"success\", \"exec_main_status\": \"0\", \"main_pid\": 100, \"n_restarts\": \"0\", \"diagnostics\": []}}}",
+        "action": "restart_service",
+        "attempts": 1,
+        "next_action_at": null,
+        "verify_deadline": "2026-11-20T07:01:54.536+00:00",
+        "approved_by": null,
+        "note": "The node reports the action succeeded. The controller is now verifying independently.",
+        "resolution": "Recovered automatically. Verified: HTTP checks ['app'] pass again from the controller."
+    },
+    "evidence": {
+        "probe": {
+            "consecutive_ok": 0,
+            "consecutive_fail": 2,
+            "ok": false,
+            "code": 504,
+            "error": null,
+            "started": "2026-11-20T07:01:45.639+00:00",
+            "at": "2026-11-20T07:01:45.660+00:00",
+            "latency_ms": 21,
+            "last_ok": "2026-11-20T07:01:41.657+00:00",
+            "first_fail": "2026-11-20T07:01:43.635+00:00"
+        },
+        "services": {
+            "nginx": {
+                "active": "active",
+                "sub": "running",
+                "result": "success",
+                "exec_main_status": "0",
+                "main_pid": 100,
+                "n_restarts": "0",
+                "diagnostics": []
+            },
+            "demo-backend": {
+                "active": "active",
+                "sub": "running",
+                "result": "success",
+                "exec_main_status": "0",
+                "main_pid": 100,
+                "n_restarts": "0",
+                "diagnostics": []
+            }
+        }
+    },
+    "jobs": [
+        {
+            "id": "6e9f4dc237e24859a536391d2d44c407",
+            "incident_id": 2,
+            "node": "node1",
+            "action": "restart_service",
+            "target": "demo-backend",
+            "attempt": 1,
+            "initiated_by": "engine",
+            "status": "SUCCEEDED",
+            "timeout_s": 30,
+            "created_at": "2026-11-20T07:01:45.670+00:00",
+            "expires_at": "2026-11-20T07:02:15.670+00:00",
+            "claimed_at": "2026-11-20T07:01:46.506+00:00",
+            "lease_until": "2026-11-20T07:02:31.506+00:00",
+            "started_at": "2026-11-20T07:01:46.523+00:00",
+            "completed_at": "2026-11-20T07:01:46.536+00:00",
+            "exit_code": 0,
+            "output": "post-action state: active/running"
+        }
+    ],
+    "audit": [
+        {
+            "id": 14,
+            "ts": "2026-11-20T07:01:45.673+00:00",
+            "actor": "engine",
+            "node": "node1",
+            "incident_id": 2,
+            "event": "incident_opened",
+            "details": "{\"type\": \"APP_UNHEALTHY\", \"target\": \"demo-backend\", \"observation\": \"HTTP check 'app' (http://127.0.0.1:18082/app/) failed 2 times in a row (last: HTTP 504) while systemd reports nginx, demo-backend as active.\"}"
+        },
+        {
+            "id": 15,
+            "ts": "2026-11-20T07:01:45.678+00:00",
+            "actor": "engine",
+            "node": "node1",
+            "incident_id": 2,
+            "event": "job_dispatched",
+            "details": "{\"job\": \"6e9f4dc237e24859a536391d2d44c407\", \"action\": \"restart_service\", \"target\": \"demo-backend\", \"attempt\": 1}"
+        },
+        {
+            "id": 16,
+            "ts": "2026-11-20T07:01:46.508+00:00",
+            "actor": "agent",
+            "node": "node1",
+            "incident_id": 2,
+            "event": "job_claimed",
+            "details": "{\"job\": \"6e9f4dc237e24859a536391d2d44c407\", \"action\": \"restart_service\", \"target\": \"demo-backend\"}"
+        },
+        {
+            "id": 17,
+            "ts": "2026-11-20T07:01:46.538+00:00",
+            "actor": "agent",
+            "node": "node1",
+            "incident_id": 2,
+            "event": "job_succeeded",
+            "details": "{\"job\": \"6e9f4dc237e24859a536391d2d44c407\", \"action\": \"restart_service\", \"target\": \"demo-backend\", \"exit_code\": 0, \"output\": \"post-action state: active/running\"}"
+        },
+        {
+            "id": 19,
+            "ts": "2026-11-20T07:01:47.674+00:00",
+            "actor": "engine",
+            "node": "node1",
+            "incident_id": 2,
+            "event": "incident_resolved",
+            "details": "{\"resolution\": \"Recovered automatically. Verified: HTTP checks ['app'] pass again from the controller.\", \"verified\": true}"
+        }
+    ],
+    "can_approve": false
+}

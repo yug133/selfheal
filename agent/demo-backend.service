@@ -1,0 +1,12 @@
+[Unit]
+Description=Demo backend application (served by nginx at /app/)
+After=network.target
+
+[Service]
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 127.0.0.1 --directory /srv/demo-backend
+DynamicUser=yes
+# A hung (SIGSTOPped) process still gets SIGTERM+SIGCONT on stop/restart; don't wait long.
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

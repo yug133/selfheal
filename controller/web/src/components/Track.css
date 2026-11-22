@@ -1,0 +1,160 @@
+.track {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.track--interactive {
+  cursor: default;
+}
+.track--interactive:focus-visible {
+  outline-offset: 4px;
+}
+.track__svg {
+  display: block;
+  overflow: visible;
+}
+.track__base {
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.seg--detect {
+  fill: var(--ink-2);
+}
+.hatch-line {
+  stroke-width: 1.7;
+}
+.seg--recover.is-done .hatch-line,
+.seg--recover.is-done .seg__outline {
+  stroke: var(--ok);
+}
+.seg--recover.is-open .hatch-line,
+.seg--recover.is-open .seg__outline {
+  stroke: var(--prog);
+}
+.seg__outline {
+  fill: none;
+  stroke-width: 1;
+}
+.seg--wait {
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 6;
+}
+.seg--wait-attn {
+  stroke: var(--attn);
+}
+.seg--wait-fail {
+  stroke: var(--fail);
+}
+.seg--cleared {
+  stroke: var(--ink-3);
+  stroke-width: 2;
+}
+
+.track__break line {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.track__break-gap {
+  fill: var(--track-bg, var(--bg));
+}
+
+.mom--tick {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.mom--diamond {
+  fill: var(--ink);
+  stroke: var(--track-bg, var(--bg));
+  stroke-width: 1.5;
+}
+.mom--cross path {
+  stroke: var(--fail);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+}
+.mom__halo {
+  fill: var(--track-bg, var(--bg));
+}
+.mom--ring {
+  fill: var(--track-bg, var(--bg));
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.mom--square {
+  fill: var(--track-bg, var(--bg));
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.mom--dot {
+  fill: var(--ok);
+  stroke: var(--track-bg, var(--bg));
+  stroke-width: 1.5;
+}
+.mom--triangle {
+  fill: var(--fail);
+  stroke: var(--track-bg, var(--bg));
+  stroke-width: 1.5;
+}
+.mom--now {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 2;
+}
+.mom.is-active {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.track__axis line {
+  stroke: var(--ink-3);
+}
+.track__axis text {
+  fill: var(--ink-2);
+  font-family: var(--font-ui);
+  font-stretch: var(--wd-condensed);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.track__tip {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  z-index: 5;
+  display: grid;
+  gap: 1px;
+  padding: 6px 10px;
+  background: var(--ink);
+  color: var(--track-bg, var(--bg));
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  border-radius: 2px;
+}
+.track__tip strong {
+  font-weight: 600;
+}
+
+.track-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: var(--ink-2);
+  font-size: var(--fs-xs);
+  font-stretch: var(--wd-condensed);
+}
+.track-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.key__sw {
+  overflow: visible;
+}
+.mom--cleared {
+  fill: var(--ink-2);
+}

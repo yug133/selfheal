@@ -1,0 +1,53 @@
+{
+  "database": "selfheal.db",
+  "admin_hosts": ["127.0.0.1", "::1", "192.168.122.1"],
+  "never_block": ["192.168.122.1"],
+  "intervals": {
+    "engine_tick_s": 1,
+    "probe_interval_s": 2,
+    "heartbeat_timeout_s": 12,
+    "job_ttl_s": 30,
+    "job_timeout_s": 30,
+    "sample_retention_h": 24
+  },
+  "nodes": {
+    "node1": {
+      "ip": "192.168.122.11",
+      "token_sha256": "REPLACE_WITH_NODE1_HASH",
+      "services": ["nginx", "demo-backend"],
+      "checks": [
+        {"name": "web", "url": "http://192.168.122.11/",     "expect": 200, "timeout_s": 4,
+         "services": ["nginx"], "recover": "nginx"},
+        {"name": "app", "url": "http://192.168.122.11/app/", "expect": 200, "timeout_s": 4,
+         "services": ["nginx", "demo-backend"], "recover": "demo-backend"}
+      ]
+    },
+    "node2": {
+      "ip": "192.168.122.12",
+      "token_sha256": "REPLACE_WITH_NODE2_HASH",
+      "services": ["nginx"],
+      "checks": [
+        {"name": "web", "url": "http://192.168.122.12/", "expect": 200, "timeout_s": 4,
+         "services": ["nginx"], "recover": "nginx"}
+      ]
+    }
+  },
+  "policies": {
+    "SERVICE_FAILED":   {"severity": "high",   "action": "restart_service", "persistence": 2, "max_attempts": 2,
+                         "retry_delay_s": 10, "cooldown_s": 30, "verify_timeout_s": 20,
+                         "breaker_threshold": 3, "breaker_window_s": 300},
+    "SERVICE_STOPPED":  {"severity": "medium", "action": "restart_service", "requires_approval": true,
+                         "persistence": 2, "max_attempts": 2, "retry_delay_s": 10, "cooldown_s": 30,
+                         "verify_timeout_s": 20, "breaker_threshold": 3, "breaker_window_s": 300},
+    "APP_UNHEALTHY":    {"severity": "high",   "action": "restart_service", "persistence": 2, "max_attempts": 2,
+                         "retry_delay_s": 10, "cooldown_s": 30, "verify_timeout_s": 20,
+                         "breaker_threshold": 3, "breaker_window_s": 300},
+    "SSH_BRUTEFORCE":   {"severity": "high",   "action": "block_ip", "threshold": 5, "max_attempts": 2,
+                         "retry_delay_s": 5, "verify_window_s": 20, "verify_timeout_s": 10, "grace_s": 15,
+                         "breaker_threshold": 10, "breaker_window_s": 300},
+    "NODE_UNREACHABLE": {"severity": "high",   "action": null},
+    "CPU_HIGH":         {"severity": "medium", "action": null, "threshold": 90, "persistence": 10},
+    "MEM_HIGH":         {"severity": "medium", "action": null, "threshold": 90, "persistence": 10},
+    "DISK_HIGH":        {"severity": "high",   "action": null, "threshold": 90, "persistence": 2}
+  }
+}

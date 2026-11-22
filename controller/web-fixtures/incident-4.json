@@ -1,0 +1,172 @@
+{
+    "incident": {
+        "id": 4,
+        "node": "node2",
+        "type": "SERVICE_FAILED",
+        "target": "nginx",
+        "severity": "high",
+        "status": "ESCALATED",
+        "first_bad_at": "2026-11-20T07:02:24.935+00:00",
+        "detected_at": "2026-11-20T07:02:26.679+00:00",
+        "updated_at": "2026-11-20T07:03:08.703+00:00",
+        "action_started_at": "2026-11-20T07:02:26.679+00:00",
+        "verified_at": null,
+        "resolved_at": null,
+        "observation": "nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (29 consecutive reports).",
+        "diagnosis": "Likely cause: the main process was killed by a signal (a crash or kill -9).",
+        "diagnostics": "{\"unit\": {\"active\": \"failed\", \"sub\": \"failed\", \"result\": \"signal\", \"exec_main_status\": \"9\", \"main_pid\": 0, \"n_restarts\": \"0\"}, \"journal_tail\": [\"2026-11-20T07:02:23.534+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL\"]}",
+        "action": "restart_service",
+        "attempts": 2,
+        "next_action_at": "2026-11-20T07:02:31.679+00:00",
+        "verify_deadline": null,
+        "approved_by": null,
+        "note": "Escalated to administrator. Attempt 2 failed: job failed (exit 1): nginx: [emerg] unknown directive \"listn\" in /etc/nginx/sites-enabled/default:3. All 2 attempts used.",
+        "resolution": null
+    },
+    "evidence": {
+        "unit": {
+            "active": "failed",
+            "sub": "failed",
+            "result": "signal",
+            "exec_main_status": "9",
+            "main_pid": 0,
+            "n_restarts": "0"
+        },
+        "journal_tail": [
+            "2026-11-20T07:02:23.534+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL"
+        ]
+    },
+    "jobs": [
+        {
+            "id": "8cc0c9320b354af1827978aa4875a9a5",
+            "incident_id": 4,
+            "node": "node2",
+            "action": "restart_service",
+            "target": "nginx",
+            "attempt": 1,
+            "initiated_by": "engine",
+            "status": "FAILED",
+            "timeout_s": 30,
+            "created_at": "2026-11-20T07:02:26.679+00:00",
+            "expires_at": "2026-11-20T07:02:56.679+00:00",
+            "claimed_at": "2026-11-20T07:02:28.067+00:00",
+            "lease_until": "2026-11-20T07:03:13.067+00:00",
+            "started_at": "2026-11-20T07:02:28.072+00:00",
+            "completed_at": "2026-11-20T07:02:28.086+00:00",
+            "exit_code": 1,
+            "output": "Job for nginx.service failed because the control process exited with error code.\nnginx: [emerg] unknown directive \"listn\" in /etc/nginx/sites-enabled/default:3"
+        },
+        {
+            "id": "ceb6129d9f534706a699a1beb88b144b",
+            "incident_id": 4,
+            "node": "node2",
+            "action": "restart_service",
+            "target": "nginx",
+            "attempt": 2,
+            "initiated_by": "engine",
+            "status": "FAILED",
+            "timeout_s": 30,
+            "created_at": "2026-11-20T07:02:31.683+00:00",
+            "expires_at": "2026-11-20T07:03:01.683+00:00",
+            "claimed_at": "2026-11-20T07:02:32.695+00:00",
+            "lease_until": "2026-11-20T07:03:17.695+00:00",
+            "started_at": "2026-11-20T07:02:32.699+00:00",
+            "completed_at": "2026-11-20T07:02:32.714+00:00",
+            "exit_code": 1,
+            "output": "Job for nginx.service failed because the control process exited with error code.\nnginx: [emerg] unknown directive \"listn\" in /etc/nginx/sites-enabled/default:3"
+        }
+    ],
+    "audit": [
+        {
+            "id": 24,
+            "ts": "2026-11-20T07:02:26.683+00:00",
+            "actor": "engine",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "incident_opened",
+            "details": "{\"type\": \"SERVICE_FAILED\", \"target\": \"nginx\", \"observation\": \"nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).\"}"
+        },
+        {
+            "id": 26,
+            "ts": "2026-11-20T07:02:26.691+00:00",
+            "actor": "engine",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "job_dispatched",
+            "details": "{\"job\": \"8cc0c9320b354af1827978aa4875a9a5\", \"action\": \"restart_service\", \"target\": \"nginx\", \"attempt\": 1}"
+        },
+        {
+            "id": 27,
+            "ts": "2026-11-20T07:02:28.069+00:00",
+            "actor": "agent",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "job_claimed",
+            "details": "{\"job\": \"8cc0c9320b354af1827978aa4875a9a5\", \"action\": \"restart_service\", \"target\": \"nginx\"}"
+        },
+        {
+            "id": 28,
+            "ts": "2026-11-20T07:02:28.088+00:00",
+            "actor": "agent",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "job_failed",
+            "details": "{\"job\": \"8cc0c9320b354af1827978aa4875a9a5\", \"action\": \"restart_service\", \"target\": \"nginx\", \"exit_code\": 1, \"output\": \"Job for nginx.service failed because the control process exited with error code.\\nnginx: [emerg] unknown directive \\\"listn\\\" in /etc/nginx/sites-enabled/default:3\"}"
+        },
+        {
+            "id": 29,
+            "ts": "2026-11-20T07:02:28.683+00:00",
+            "actor": "engine",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "attempt_failed",
+            "details": "{\"attempt\": 1, \"reason\": \"job failed (exit 1): nginx: [emerg] unknown directive \\\"listn\\\" in /etc/nginx/sites-enabled/default:3\"}"
+        },
+        {
+            "id": 30,
+            "ts": "2026-11-20T07:02:31.690+00:00",
+            "actor": "engine",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "job_dispatched",
+            "details": "{\"job\": \"ceb6129d9f534706a699a1beb88b144b\", \"action\": \"restart_service\", \"target\": \"nginx\", \"attempt\": 2}"
+        },
+        {
+            "id": 31,
+            "ts": "2026-11-20T07:02:32.697+00:00",
+            "actor": "agent",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "job_claimed",
+            "details": "{\"job\": \"ceb6129d9f534706a699a1beb88b144b\", \"action\": \"restart_service\", \"target\": \"nginx\"}"
+        },
+        {
+            "id": 32,
+            "ts": "2026-11-20T07:02:32.716+00:00",
+            "actor": "agent",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "job_failed",
+            "details": "{\"job\": \"ceb6129d9f534706a699a1beb88b144b\", \"action\": \"restart_service\", \"target\": \"nginx\", \"exit_code\": 1, \"output\": \"Job for nginx.service failed because the control process exited with error code.\\nnginx: [emerg] unknown directive \\\"listn\\\" in /etc/nginx/sites-enabled/default:3\"}"
+        },
+        {
+            "id": 33,
+            "ts": "2026-11-20T07:02:33.685+00:00",
+            "actor": "engine",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "attempt_failed",
+            "details": "{\"attempt\": 2, \"reason\": \"job failed (exit 1): nginx: [emerg] unknown directive \\\"listn\\\" in /etc/nginx/sites-enabled/default:3\"}"
+        },
+        {
+            "id": 34,
+            "ts": "2026-11-20T07:02:33.689+00:00",
+            "actor": "engine",
+            "node": "node2",
+            "incident_id": 4,
+            "event": "incident_escalated",
+            "details": "{\"reason\": \"Attempt 2 failed: job failed (exit 1): nginx: [emerg] unknown directive \\\"listn\\\" in /etc/nginx/sites-enabled/default:3. All 2 attempts used.\"}"
+        }
+    ],
+    "can_approve": true
+}

@@ -1,0 +1,44 @@
+#!/bin/bash
+# /usr/local/sbin/selfheal-block-ip  (owner root:root, mode 0755)
+#
+# The ONLY firewall operation the agent may perform via sudo: deny SSH (22/tcp)
+# from one IPv4 address. sudo lets the agent run this script with any argument,
+# so this script is where the argument is validated - not the sudoers file.
+set -euo pipefail
+PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+if [[ $# -ne 1 ]]; then
+    echo "usage: selfheal-block-ip <IPv4>" >&2; exit 2
+fi
+IP="$1"
+
+# Strict dotted-quad check, each octet 0-255, no leading junk.
+if [[ ! "$IP" =~ ^([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})\.([0-9]{1,3})$ ]]; then
+    echo "refused: '$IP' is not an IPv4 address" >&2; exit 2
+fi
+for octet in "${BASH_REMATCH[@]:1}"; do
+    if (( 10#$octet > 255 )); then echo "refused: '$IP' is not an IPv4 address" >&2; exit 2; fi
+done
+case "$IP" in
+    0.*|127.*|255.*) echo "refused: $IP is a reserved address" >&2; exit 3 ;;
+esac
+if [[ -f /etc/selfheal/never-block ]] && grep -qxF "$IP" /etc/selfheal/never-block; then
+    echo "refused: $IP is on /etc/selfheal/never-block" >&2; exit 3
+fi
+
+pattern="^22/tcp +DENY +${IP//./\\.}( |$)"
+if ufw status | grep -qE "$pattern"; then
+    echo "already blocked: $IP"; exit 0
+fi
+if ufw status numbered | grep -q '^\[ *1\]'; then
+    ufw insert 1 deny from "$IP" to any port 22 proto tcp >/dev/null
+else
+    ufw deny from "$IP" to any port 22 proto tcp >/dev/null
+fi
+# Verify the rule really exists before reporting success.
+if ufw status | grep -qE "$pattern"; then
+    logger -t selfheal-block-ip "blocked SSH from $IP"
+    echo "blocked: $IP (22/tcp)"
+else
+    echo "error: rule for $IP not present after insert" >&2; exit 4
+fi
