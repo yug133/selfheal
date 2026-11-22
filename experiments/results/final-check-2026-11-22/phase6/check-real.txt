@@ -1,0 +1,15 @@
+ok   [15:34:59] page is live (stream open)
+ok   [15:34:59] starting state: "All clear."
+ok   [15:35:01] inject: injected crash-nginx on node1 at 2026-11-22T10:05:01.583+00:00 (dashboard-check)
+ok   [15:35:07] incident shown on screen 5.9 s after inject returned
+ok   [15:35:11] resolved on screen 9.8 s after inject returned (/incidents/89)
+ok   [15:35:11] recovery row: #89 nginx on node1 Service failed 3.1 s 7.1 s
+ok   [15:35:15] inject: injected stop-nginx on node1 at 2026-11-22T10:05:15.089+00:00 (dashboard-check)
+ok   [15:35:20] "Approve restart" shown 5.4 s after inject
+ok   [15:35:22] confirmation: nginx on node1 was stopped cleanly (Result=success). That usually means someone stopped it on purpose, so the system did not restart it on its own.
+ok   [15:35:23] controller accepted the approval
+ok   [15:35:26] approved incident resolved on screen 11.5 s after inject
+ok   [15:35:40] no reloads during the run (1 navigation)
+ok   [15:35:40] no console errors
+14 shots taken now; report.json holds 110 (92 mock, 4 live, 14 real).
+No horizontal overflow, no clipped or overlapping text and no unexpected console errors in any shot.

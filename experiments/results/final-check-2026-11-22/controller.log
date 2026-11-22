@@ -63,3 +63,16 @@ INFO:     Uvicorn running on http://192.168.122.1:8001 (Press CTRL+C to quit)
 2026-11-22 15:21:28,651 INFO selfheal.engine: incident 87 resolved: Recovered automatically. Verified: no new failed logins from 192.168.122.12 in the 20s after the block (last at 15:21:18).
 2026-11-22 15:22:12,666 INFO selfheal.engine: incident 88 opened: SSH_BRUTEFORCE 192.168.122.12 on node1
 2026-11-22 15:22:34,671 INFO selfheal.engine: incident 88 resolved: Recovered automatically. Verified: no new failed logins from 192.168.122.12 in the 20s after the block (last at 15:22:24).
+2026-11-22 15:35:06,880 INFO selfheal.engine: incident 89 opened: SERVICE_FAILED nginx on node1
+2026-11-22 15:35:10,892 INFO selfheal.engine: incident 89 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 15:35:19,890 INFO selfheal.engine: incident 90 opened: SERVICE_STOPPED nginx on node1
+2026-11-22 15:35:25,891 INFO selfheal.engine: incident 90 resolved: Recovered after administrator approval. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 15:37:09,926 INFO selfheal.engine: incident 91 opened: SERVICE_FAILED nginx on node2
+2026-11-22 15:37:12,920 INFO selfheal.engine: incident 91 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web'] pass from the controller.
+2026-11-22 15:37:55,940 INFO selfheal.engine: incident 92 opened: SERVICE_FAILED nginx on node2
+2026-11-22 15:37:58,940 INFO selfheal.engine: incident 92 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web'] pass from the controller.
+2026-11-22 15:38:38,953 INFO selfheal.engine: incident 93 opened: SERVICE_FAILED nginx on node2
+2026-11-22 15:38:41,959 INFO selfheal.engine: incident 93 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web'] pass from the controller.
+2026-11-22 15:39:25,975 INFO selfheal.engine: incident 94 opened: SERVICE_FAILED nginx on node2
+2026-11-22 15:39:25,995 WARNING selfheal.engine: incident 94 escalated: Circuit breaker open: 3 automatic recoveries of nginx on node2 in the last 300s. A human should find the root cause.
+2026-11-22 15:39:29,976 INFO selfheal.engine: incident 94 resolved: Condition cleared after escalation (fixed manually or transient).

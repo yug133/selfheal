@@ -1,0 +1,13 @@
+injected crash-nginx on node2 at 2026-11-22T10:07:04.745+00:00 (phase3)
+s7-rerun-breaker-1: incident #91 SERVICE_FAILED nginx on node2 -> RESOLVED | detect 5.15s | final 8.17s | attempts 1 | approved_by None
+   10:07:12.913 engine  incident_resolved    Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web'] pass from the controller.
+injected crash-nginx on node2 at 2026-11-22T10:07:49.547+00:00 (phase3)
+s7-rerun-breaker-2: incident #92 SERVICE_FAILED nginx on node2 -> RESOLVED | detect 6.37s | final 9.38s | attempts 1 | approved_by None
+   10:07:58.931 engine  incident_resolved    Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web'] pass from the controller.
+injected crash-nginx on node2 at 2026-11-22T10:08:34.993+00:00 (phase3)
+s7-rerun-breaker-3: incident #93 SERVICE_FAILED nginx on node2 -> RESOLVED | detect 3.94s | final 6.95s | attempts 1 | approved_by None
+   10:08:41.947 engine  incident_resolved    Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web'] pass from the controller.
+injected crash-nginx on node2 at 2026-11-22T10:09:19.654+00:00 (phase3)
+s7-rerun-breaker-4: incident #94 SERVICE_FAILED nginx on node2 -> ESCALATED | detect 6.29s | final 6.33s | attempts 0 | approved_by None
+   10:09:25.987 engine  incident_escalated   Circuit breaker open: 3 automatic recoveries of nginx on node2 in the last 300s. A human should find the root cause.
+#4 jobs: 0 | note: Escalated to administrator. Circuit breaker open: 3 automatic recoveries of nginx on node2 in the last 300s. A human should find the root cause.

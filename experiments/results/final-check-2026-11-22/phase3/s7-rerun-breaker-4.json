@@ -1,0 +1,75 @@
+{
+ "incident": {
+  "id": 94,
+  "node": "node2",
+  "type": "SERVICE_FAILED",
+  "target": "nginx",
+  "severity": "high",
+  "status": "ESCALATED",
+  "first_bad_at": "2026-11-22T10:09:21.884+00:00",
+  "detected_at": "2026-11-22T10:09:25.946+00:00",
+  "updated_at": "2026-11-22T10:09:25.979+00:00",
+  "action_started_at": null,
+  "verified_at": null,
+  "resolved_at": null,
+  "observation": "nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).",
+  "diagnosis": "Likely cause: the main process was killed by a signal (a crash or kill -9). Most recent error in the journal: 2026-11-22T10:09:19+00:00 node2 systemd[1]: nginx.service: Failed with result 'signal'.",
+  "diagnostics": "{\"unit\": {\"active\": \"failed\", \"sub\": \"failed\", \"result\": \"signal\", \"exec_main_status\": \"9\", \"main_pid\": 0, \"n_restarts\": \"0\"}, \"journal_tail\": [\"2026-11-22T10:07:10+00:00 node2 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T10:07:10+00:00 node2 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T10:07:49+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL\", \"2026-11-22T10:07:49+00:00 node2 systemd[1]: nginx.service: Killing process 7488 (nginx) with signal SIGKILL.\", \"2026-11-22T10:07:49+00:00 node2 systemd[1]: nginx.service: Failed with result 'signal'.\", \"2026-11-22T10:07:57+00:00 node2 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T10:07:57+00:00 node2 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T10:08:34+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL\", \"2026-11-22T10:08:34+00:00 node2 systemd[1]: nginx.service: Killing process 7585 (nginx) with signal SIGKILL.\", \"2026-11-22T10:08:35+00:00 node2 systemd[1]: nginx.service: Failed with result 'signal'.\", \"2026-11-22T10:08:40+00:00 node2 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T10:08:40+00:00 node2 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T10:09:19+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL\", \"2026-11-22T10:09:19+00:00 node2 systemd[1]: nginx.service: Killing process 7684 (nginx) with signal SIGKILL.\", \"2026-11-22T10:09:19+00:00 node2 systemd[1]: nginx.service: Failed with result 'signal'.\"]}",
+  "action": "restart_service",
+  "attempts": 0,
+  "next_action_at": null,
+  "verify_deadline": null,
+  "approved_by": null,
+  "note": "Escalated to administrator. Circuit breaker open: 3 automatic recoveries of nginx on node2 in the last 300s. A human should find the root cause.",
+  "resolution": null
+ },
+ "evidence": {
+  "unit": {
+   "active": "failed",
+   "sub": "failed",
+   "result": "signal",
+   "exec_main_status": "9",
+   "main_pid": 0,
+   "n_restarts": "0"
+  },
+  "journal_tail": [
+   "2026-11-22T10:07:10+00:00 node2 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T10:07:10+00:00 node2 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T10:07:49+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL",
+   "2026-11-22T10:07:49+00:00 node2 systemd[1]: nginx.service: Killing process 7488 (nginx) with signal SIGKILL.",
+   "2026-11-22T10:07:49+00:00 node2 systemd[1]: nginx.service: Failed with result 'signal'.",
+   "2026-11-22T10:07:57+00:00 node2 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T10:07:57+00:00 node2 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T10:08:34+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL",
+   "2026-11-22T10:08:34+00:00 node2 systemd[1]: nginx.service: Killing process 7585 (nginx) with signal SIGKILL.",
+   "2026-11-22T10:08:35+00:00 node2 systemd[1]: nginx.service: Failed with result 'signal'.",
+   "2026-11-22T10:08:40+00:00 node2 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T10:08:40+00:00 node2 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T10:09:19+00:00 node2 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL",
+   "2026-11-22T10:09:19+00:00 node2 systemd[1]: nginx.service: Killing process 7684 (nginx) with signal SIGKILL.",
+   "2026-11-22T10:09:19+00:00 node2 systemd[1]: nginx.service: Failed with result 'signal'."
+  ]
+ },
+ "jobs": [],
+ "audit": [
+  {
+   "id": 836,
+   "ts": "2026-11-22T10:09:25.964+00:00",
+   "actor": "engine",
+   "node": "node2",
+   "incident_id": 94,
+   "event": "incident_opened",
+   "details": "{\"type\": \"SERVICE_FAILED\", \"target\": \"nginx\", \"observation\": \"nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).\"}"
+  },
+  {
+   "id": 837,
+   "ts": "2026-11-22T10:09:25.987+00:00",
+   "actor": "engine",
+   "node": "node2",
+   "incident_id": 94,
+   "event": "incident_escalated",
+   "details": "{\"reason\": \"Circuit breaker open: 3 automatic recoveries of nginx on node2 in the last 300s. A human should find the root cause.\"}"
+  }
+ ],
+ "can_approve": true
+}

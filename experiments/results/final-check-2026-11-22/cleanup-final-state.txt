@@ -1,0 +1,4 @@
+2026-11-22T10:10:04Z
+node1: agent=active nginx=active 22/tcp-DENY=0 agent.py md5=f1a38389
+node2: agent=active nginx=active 22/tcp-DENY=0 agent.py md5=f1a38389
+controller 192.168.122.1:8001 up; nodes online ['node1', 'node2'] ; open incidents 0

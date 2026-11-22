@@ -44,7 +44,8 @@ The 6 `dashboard-check` rows of Nov 20 are only in `injections-after-ui-tests.cs
   `2026/11/22 09:24:47 [emerg] 8529#8529: unknown directive "this" in /etc/nginx/conf.d/zz-broken.conf:1`, note:
   `Escalated to administrator. Attempt 2 failed: job failed (exit 1): … [emerg] … unknown directive "this" … All 2 attempts used.`
 - **Re-tests passed:** `agent/test_agent.py` 10/10; Phase 3 step 4 re-run (#71, retry spacing 10.04 s,
-  `./reset.sh node1` clears it); Phase 4e re-run (#72); Phase 5 crash-nginx and hang-backend run on this agent.
+  `./reset.sh node1` clears it); steps 3, 6, 7 re-run (#74, #73, #91–#94); Phase 4e re-run (#72); Phase 5
+  crash-nginx and hang-backend (#76–#85) ran on this agent.
 
 ### 2. False NODE_UNREACHABLE for healthy nodes after every controller restart (Phase 4e)
 - **Symptom:** after the 30 s controller outage both healthy nodes were flagged NODE_UNREACHABLE ("No report from the
@@ -57,7 +58,8 @@ The 6 `dashboard-check` rows of Nov 20 are only in `injections-after-ui-tests.cs
   threshold, report interval, persistence, cooldown or breaker value changed. Commit `35facb6`.
 - **Evidence:** before: `FC/phase4/4e-outage.txt`, `4e-agent-logs.txt`. After: `FC/phase4/4e-rerun.txt`,
   `4e-rerun-agent-logs.txt`: agents retried every 8 s, reconnected 7.7–7.8 s after start, **0** NODE_UNREACHABLE.
-- **Re-tests passed:** Phase 4e re-run; Phase 3 step 6 (stop-agent) see Phase 5 section / FINAL_TEST.md.
+- **Re-tests passed:** Phase 4e re-run (#72, 0 false alerts); Phase 3 step 6 re-run (#73), step 3 re-run (#74),
+  step 7 re-run (#91–#94) on the deployed agent; Phase 5 crash/hang/brute ran on it.
 
 ### 3. Dashboard: status label overlaps "open for N s" at 390 px (Phase 6)
 - **Root cause:** `.mark { white-space: nowrap }` (`StatusMark.css:5`) inside the `minmax(0,1fr)` grid cell; the long
@@ -81,10 +83,39 @@ The 6 `dashboard-check` rows of Nov 20 are only in `injections-after-ui-tests.cs
   rows, so the grid stretched them (meta line ~40 px below the headline).
 - **Fix:** `Attention.css` `.iblock:has(.approve__error)` lets the action column also span the body row (mobile
   layout unchanged). Measured after: meta 8 px (row gap) under the headline, error still in the right column.
+- Bugs 3–5 re-test: `npm run screenshots` (92 mock), `check-flows.mjs` (4 live, 18 checks), `check-real.mjs`
+  (14 real, 13 checks): report.json 110 shots, 0 overflow, 0 clipped, 0 overlapping, 0 unexpected console errors
+  (`FC/phase6/report-summary.txt`). tsc, build (no warnings) and `npm test` 6/6 pass after the change.
+
+### 6. My own new text check reported a false overlap (Phase 6, test tooling)
+- **Symptom:** after adding `findTextProblems()`, `incident-hung-backend-*` (4 shots) reported the evidence JSON
+  "overlapping" the Audit trail.
+- **Root cause:** `.evidence__pre` is a scroll box (`pages.css:192-193`, `max-height: 32rem; overflow: auto`). Its
+  scrolled-out lines have layout rects below the box but are not painted there; the check used the raw rects.
+- **Fix:** `controller/web/scripts/shots-lib.mjs` `visiblePart()`: overlap is measured on the part of each text rect
+  inside every scrolling ancestor, starting with the element itself. Commit `df9c322`.
+- **Re-test:** the pre-fix dashboard CSS (checked out from `35facb6` temporarily) is still flagged
+  (label/timer 19x11 px at 390), the current one is clean; all 110 shots clean.
 
 ### Not fixed / noted
-- **Clock offset:** nodes report NTP-synced, but measured directly node1 is ~+154 ms and node2 ~+62 ms ahead of the
-  laptop (laptop's NTP sources ±160–236 ms). Detection/recovery times on node1 read ~0.15 s short. Not changed.
+- **Brute-force incidents opened less than 60 s after an earlier one show a wrong "first bad observation"**
+  (dashboard only). #87/#88 show "detected after 1 min, verified 1 min 22 s" while report.py measures 4.66 s /
+  25.67 s for #87 and 3.56 s / 25.57 s for #88. Cause: `engine.py:331` uses `first` of the agent's 60 s SSH window, which still
+  contains the previous (already blocked) attack's failures when trials are 65 s apart (`FC/phase5/breakdown.txt`,
+  a ≈ −55 s). Present in run 2 too (#22–#25, a ≈ −53 s). report.py measures from the injection time, so run-2 and
+  Phase 5 numbers are unaffected; a single attack (#60, #86) is shown correctly. A correct fix needs per-failure
+  times from the agent and an engine change, so it was left for the user to decide (the real-overview screenshots
+  contain these two rows).
+- **Phase 4a, correct token from the wrong IP** was tested in-process (real app.py, test tokens, temp DB,
+  `FC/phase4/4a-inprocess.txt`, 8/8), not live: reading the real tokens from `~/.bash_history` was blocked by the
+  permission classifier, and the nodes' `/etc/selfheal/agent.json` needs root.
+- **Phase 4b, expired job:** the controller never hands out an expired job (claim query filters `expires_at > now`;
+  the expired test row stayed PENDING), so the agent's own expiry check is covered by `agent/test_agent.py` only.
+- **Phase 4f, cooldown** could not be read from Phase 3 (no fault landed within 30 s of a recovery; cooldown waits
+  leave no audit event), so one targeted run was added: #67 dispatched at verified(#66) + 30.04 s.
+- **Clock offset:** nodes report NTP-synced, but measured directly node1 − laptop was +154 ms at 08:43, −62 ms at
+  09:30 and +8 ms at 09:55 UTC (node2 +62, +15, +29 ms); the laptop's NTP sources are ±160–236 ms. Cross-clock
+  times (detection, fault→verified) carry roughly ±0.2 s of clock uncertainty. Not changed.
 - **Plaintext agent tokens in `~/.bash_history`** (the original `install.sh --token …` commands). Not touched; the
   user should delete those lines or rotate the tokens.
 - **`impeccable detect` on the rendered page** could not run (navigation times out: the page keeps an SSE stream

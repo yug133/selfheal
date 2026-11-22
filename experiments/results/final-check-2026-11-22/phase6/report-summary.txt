@@ -1,0 +1,3 @@
+entries 110 {'mock': 92, 'live': 4, 'real': 14}
+overflow>0: 0 | clipped>0: 0 | overlapping>0: 0 | unexpected errors: 0 | expected errors (designed 409/503/502/404): 27
+PNG files: 110 missing: []

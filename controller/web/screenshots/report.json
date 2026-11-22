@@ -862,5 +862,131 @@
     "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
+  },
+  {
+    "file": "real-all-clear-light-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-approved-resolved-light-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-awaiting-approval-light-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-confirm-approve-light-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-crash-open-light-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-crash-resolved-light-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-incident-auto-recovery-dark-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-incident-auto-recovery-dark-390.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-incident-auto-recovery-light-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-incident-auto-recovery-light-390.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-overview-dark-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-overview-dark-390.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-overview-light-1440.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
+  },
+  {
+    "file": "real-overview-light-390.png",
+    "source": "real",
+    "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
+    "errors": [],
+    "expectedErrors": 0
   }
 ]

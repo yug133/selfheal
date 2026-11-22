@@ -16,3 +16,7 @@ break-nginx,node1,phase3,2026-11-22T09:24:40.832+00:00
 crash-nginx,node1,phase4e-rerun,2026-11-22T09:25:24.374+00:00
 stop-agent,node2,phase3,2026-11-22T09:27:39.743+00:00
 stop-nginx,node1,phase3,2026-11-22T09:28:03.870+00:00
+crash-nginx,node2,phase3,2026-11-22T10:07:04.745+00:00
+crash-nginx,node2,phase3,2026-11-22T10:07:49.547+00:00
+crash-nginx,node2,phase3,2026-11-22T10:08:34.993+00:00
+crash-nginx,node2,phase3,2026-11-22T10:09:19.654+00:00
