@@ -262,7 +262,9 @@ class Agent:
                 time.sleep(10)
                 continue
             except (urllib.error.URLError, OSError, TimeoutError) as e:
-                backoff = min(30.0, max(2.0, backoff * 2))
+                # Cap below the controller's heartbeat timeout (12 s): after a controller restart every
+                # agent must report within that grace, or healthy nodes are flagged NODE_UNREACHABLE.
+                backoff = min(8.0, max(2.0, backoff * 2))
                 log.warning("controller unreachable (%s); retrying in %.0fs. Services are left untouched.",
                             e, backoff)
                 time.sleep(backoff)
