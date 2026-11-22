@@ -15,3 +15,18 @@ INFO:     Uvicorn running on http://192.168.122.1:8001 (Press CTRL+C to quit)
 2026-11-22 14:26:58,175 INFO selfheal.engine: incident 69 resolved: Condition cleared without automated action.
 2026-11-22 14:27:00,149 INFO selfheal.engine: incident 70 opened: SERVICE_FAILED nginx on node1
 2026-11-22 14:27:03,170 INFO selfheal.engine: incident 70 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 14:54:46,764 INFO selfheal.engine: incident 71 opened: SERVICE_FAILED nginx on node1
+2026-11-22 14:55:00,767 WARNING selfheal.engine: incident 71 escalated: Attempt 2 failed: job failed (exit 1): 2026/11/22 09:25:00 [emerg] 8551#8551: unknown directive "this" in /etc/nginx/conf.d/zz-broken.conf:1. All 2 attempts used.
+2026-11-22 14:55:11,767 INFO selfheal.engine: incident 71 resolved: Condition cleared after escalation (fixed manually or transient).
+INFO:     Shutting down
+INFO:     Waiting for connections to close. (CTRL+C to force quit)
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [57689]
+=== controller restart (4e re-run) 2026-11-22T09:26:02.895
+INFO:     Started server process [72116]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://192.168.122.1:8001 (Press CTRL+C to quit)
+2026-11-22 14:56:14,189 INFO selfheal.engine: incident 72 opened: SERVICE_FAILED nginx on node1
+2026-11-22 14:56:17,181 INFO selfheal.engine: incident 72 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.

@@ -1,0 +1,19 @@
+== node1
+Nov 22 09:25:24.762793 node1 python3[8122]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 2s. Services are left untouched.
+Nov 22 09:25:26.784687 node1 python3[8122]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 4s. Services are left untouched.
+Nov 22 09:25:30.805989 node1 python3[8122]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:25:38.828882 node1 python3[8122]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:25:46.851388 node1 python3[8122]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:25:54.872749 node1 python3[8122]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:26:02.891831 node1 python3[8122]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:26:10.933572 node1 python3[8122]: INFO controller reachable again
+Nov 22 09:26:15.023811 node1 sudo[8922]: selfheal : PWD=/ ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+== node2
+Nov 22 09:25:24.749235 node2 python3[4143]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 2s. Services are left untouched.
+Nov 22 09:25:26.768335 node2 python3[4143]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 4s. Services are left untouched.
+Nov 22 09:25:30.783530 node2 python3[4143]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:25:38.798017 node2 python3[4143]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:25:46.811479 node2 python3[4143]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:25:54.829912 node2 python3[4143]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:26:02.847932 node2 python3[4143]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 09:26:10.898567 node2 python3[4143]: INFO controller reachable again

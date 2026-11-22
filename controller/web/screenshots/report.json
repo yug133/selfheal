@@ -3,6 +3,8 @@
     "file": "approve-refused-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 1
   },
@@ -10,6 +12,8 @@
     "file": "approve-refused-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 1
   },
@@ -17,6 +21,8 @@
     "file": "approve-refused-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 1
   },
@@ -24,6 +30,8 @@
     "file": "approve-refused-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 1
   },
@@ -423,6 +431,8 @@
     "file": "overview-healthy-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -430,6 +440,8 @@
     "file": "overview-healthy-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -437,6 +449,8 @@
     "file": "overview-healthy-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -444,6 +458,8 @@
     "file": "overview-healthy-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -451,6 +467,8 @@
     "file": "overview-in-progress-dark-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -458,6 +476,8 @@
     "file": "overview-in-progress-dark-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -465,6 +485,8 @@
     "file": "overview-in-progress-light-1440.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },
@@ -472,6 +494,8 @@
     "file": "overview-in-progress-light-390.png",
     "source": "mock",
     "overflow": 0,
+    "clipped": 0,
+    "overlapping": 0,
     "errors": [],
     "expectedErrors": 0
   },

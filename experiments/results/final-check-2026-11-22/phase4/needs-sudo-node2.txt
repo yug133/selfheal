@@ -1,0 +1,25 @@
+[sudo] password for yug: 
+--- deploy agent.py
+installed md5 f1a38389aac8e21f7f676b36af66b80d (expected f1a38389aac8e21f7f676b36af66b80d): OK
+selfheal-agent: active since Sun 2026-11-22 09:23:44 UTC
+--- 4c: sudo -l -U selfheal
+Matching Defaults entries for selfheal on node2:
+    env_reset, mail_badpass,
+    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin\:/snap/bin,
+    use_pty
+
+User selfheal may run the following commands on node2:
+    (root) NOPASSWD: /usr/bin/systemctl restart nginx,
+        /usr/local/sbin/selfheal-block-ip
+--- 4c: sudoers files
+total 12
+-r--r----- 1 root root 1068 Jan 29  2024 README
+-r--r----- 1 root root  272 Nov 14 05:00 selfheal-agent
+-r--r----- 1 root root  321 Nov 14 05:00 selfheal-lab-operator
+# Managed by selfheal install.sh. The agent may run exactly these commands as root.
+Cmnd_Alias SELFHEAL_RESTART = /usr/bin/systemctl restart nginx
+Cmnd_Alias SELFHEAL_BLOCK = /usr/local/sbin/selfheal-block-ip
+selfheal ALL=(root) NOPASSWD: SELFHEAL_RESTART, SELFHEAL_BLOCK
+--- never-block file
+192.168.122.1
+Connection to 192.168.122.12 closed.

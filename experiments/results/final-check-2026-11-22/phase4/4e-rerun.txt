@@ -1,0 +1,21 @@
+== 4e re-run with fixed agent (backoff cap 8 s)
+stop controller pid 57689 at 09:25:22.870
+controller stopped at 09:25:24.178
+injected crash-nginx on node1 at 2026-11-22T09:25:24.374+00:00 (phase4e-rerun)
+t+10s node1 nginx: failed  node1 / -> 000
+t+20s node1 nginx: failed  node1 / -> 000
+t+30s node1 nginx: failed  node1 / -> 000
+controller started ~09:26:03.942
+e-rerun-outage-crash: incident #72 SERVICE_FAILED nginx on node1 -> RESOLVED | detect 49.79s | final 52.80s | attempts 1 | approved_by None
+   09:26:14.178 engine  incident_opened      nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).
+   09:26:14.209 engine  job_dispatched       
+   09:26:15.047 agent   job_claimed          
+   09:26:15.093 agent   job_succeeded        post-action state: active/running
+   09:26:17.175 engine  incident_resolved    Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+   note: The node reports the action succeeded. The controller is now verifying independently.
+09:26:03.150 None controller_started None {"nodes": ["node1", "node2"]}
+09:26:10.854 node2 agent_connected None {"hostname": "node2", "version": "1.0.0"}
+09:26:10.947 node1 agent_connected None {"hostname": "node1", "version": "1.0.0"}
+09:26:14.178 node1 incident_opened 72 {"type": "SERVICE_FAILED", "target": "nginx", "observation": "nginx: ActiveState=failed, SubState=fa
+09:26:17.175 node1 incident_resolved 72 {"resolution": "Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['we
+NODE_UNREACHABLE incidents since the outage: 0 []
