@@ -1,0 +1,12 @@
+/home/yug/selfheal/controller/.venv/lib/python3.10/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+PASS  node1 token from node1's IP        from 192.168.122.11  report -> 200 (want 200)  jobs -> 200 (want 200)  
+PASS  node1 token from node2's IP        from 192.168.122.12  report -> 403 (want 403)  jobs -> 403 (want 403)  token not valid from this address
+PASS  node1 token from the laptop        from 192.168.122.1   report -> 403 (want 403)  jobs -> 403 (want 403)  token not valid from this address
+PASS  node2 token from node1's IP        from 192.168.122.11  report -> 403 (want 403)  jobs -> 403 (want 403)  token not valid from this address
+PASS  node2 token from node2's IP        from 192.168.122.12  report -> 200 (want 200)  jobs -> 200 (want 200)  
+PASS  node2 token, report claims node1   from 192.168.122.12  report -> 403 (want 403)  jobs -> 200 (want 200)  report node does not match token
+PASS  wrong token from node1's IP        from 192.168.122.11  report -> 401 (want 401)  jobs -> 401 (want 401)  invalid token
+PASS  no token                           from 192.168.122.11  report -> 401 (want 401)  jobs -> 401 (want 401)  invalid token
+
+8/8 passed  (temp dir /tmp/selfheal-authtest-f_y1ptn5)

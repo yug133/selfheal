@@ -1,0 +1,140 @@
+{
+ "incident": {
+  "id": 58,
+  "node": "node1",
+  "type": "SERVICE_STOPPED",
+  "target": "nginx",
+  "severity": "medium",
+  "status": "RESOLVED",
+  "first_bad_at": "2026-11-22T08:44:53.314+00:00",
+  "detected_at": "2026-11-22T08:44:57.283+00:00",
+  "updated_at": "2026-11-22T08:45:16.296+00:00",
+  "action_started_at": "2026-11-22T08:45:13.289+00:00",
+  "verified_at": "2026-11-22T08:45:16.290+00:00",
+  "resolved_at": "2026-11-22T08:45:16.290+00:00",
+  "observation": "nginx: ActiveState=inactive, SubState=dead, Result=success, exit status=0 (7 consecutive reports).",
+  "diagnosis": "The unit is inactive with Result=success: it was stopped cleanly, which usually means an administrator or another unit stopped it on purpose. Restarting it automatically could undo a deliberate action, so policy requires approval.",
+  "diagnostics": "{\"unit\": {\"active\": \"inactive\", \"sub\": \"dead\", \"result\": \"success\", \"exec_main_status\": \"0\", \"main_pid\": 0, \"n_restarts\": \"0\"}, \"journal_tail\": [\"2026-11-20T09:10:49+00:00 node1 systemd[1]: nginx.service: Killing process 770 (nginx) with signal SIGKILL.\", \"2026-11-20T09:10:49+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.\", \"2026-11-20T09:11:50+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-20T09:11:50+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"-- Boot 4d62ec232de94d13883f762663e5269e --\", \"2026-11-22T08:36:33+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T08:36:33+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL\", \"2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Killing process 921 (nginx) with signal SIGKILL.\", \"2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.\", \"2026-11-22T08:44:09+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T08:44:09+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T08:44:52+00:00 node1 systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T08:44:52+00:00 node1 systemd[1]: nginx.service: Deactivated successfully.\", \"2026-11-22T08:44:52+00:00 node1 systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.\"]}",
+  "action": "restart_service",
+  "attempts": 1,
+  "next_action_at": null,
+  "verify_deadline": "2026-11-22T08:45:33.771+00:00",
+  "approved_by": "admin",
+  "note": "The node reports the action succeeded. The controller is now verifying independently.",
+  "resolution": "Recovered after administrator approval. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller."
+ },
+ "evidence": {
+  "unit": {
+   "active": "inactive",
+   "sub": "dead",
+   "result": "success",
+   "exec_main_status": "0",
+   "main_pid": 0,
+   "n_restarts": "0"
+  },
+  "journal_tail": [
+   "2026-11-20T09:10:49+00:00 node1 systemd[1]: nginx.service: Killing process 770 (nginx) with signal SIGKILL.",
+   "2026-11-20T09:10:49+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.",
+   "2026-11-20T09:11:50+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-20T09:11:50+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "-- Boot 4d62ec232de94d13883f762663e5269e --",
+   "2026-11-22T08:36:33+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T08:36:33+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL",
+   "2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Killing process 921 (nginx) with signal SIGKILL.",
+   "2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.",
+   "2026-11-22T08:44:09+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T08:44:09+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T08:44:52+00:00 node1 systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T08:44:52+00:00 node1 systemd[1]: nginx.service: Deactivated successfully.",
+   "2026-11-22T08:44:52+00:00 node1 systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server."
+  ]
+ },
+ "jobs": [
+  {
+   "id": "757ab24111914454879da376ad71dbba",
+   "incident_id": 58,
+   "node": "node1",
+   "action": "restart_service",
+   "target": "nginx",
+   "attempt": 1,
+   "initiated_by": "admin",
+   "status": "SUCCEEDED",
+   "timeout_s": 30,
+   "created_at": "2026-11-22T08:45:13.289+00:00",
+   "expires_at": "2026-11-22T08:45:43.289+00:00",
+   "claimed_at": "2026-11-22T08:45:13.724+00:00",
+   "lease_until": "2026-11-22T08:45:58.724+00:00",
+   "started_at": "2026-11-22T08:45:13.807+00:00",
+   "completed_at": "2026-11-22T08:45:13.771+00:00",
+   "exit_code": 0,
+   "output": "post-action state: active/running"
+  }
+ ],
+ "audit": [
+  {
+   "id": 550,
+   "ts": "2026-11-22T08:44:57.296+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 58,
+   "event": "incident_opened",
+   "details": "{\"type\": \"SERVICE_STOPPED\", \"target\": \"nginx\", \"observation\": \"nginx: ActiveState=inactive, SubState=dead, Result=success, exit status=0 (2 consecutive reports).\"}"
+  },
+  {
+   "id": 551,
+   "ts": "2026-11-22T08:44:57.314+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 58,
+   "event": "approval_required",
+   "details": "{\"action\": \"restart_service\", \"target\": \"nginx\"}"
+  },
+  {
+   "id": 552,
+   "ts": "2026-11-22T08:45:13.128+00:00",
+   "actor": "admin",
+   "node": "node1",
+   "incident_id": 58,
+   "event": "action_approved",
+   "details": "{\"action\": \"restart_service\", \"target\": \"nginx\", \"previous_status\": \"AWAITING_APPROVAL\"}"
+  },
+  {
+   "id": 553,
+   "ts": "2026-11-22T08:45:13.312+00:00",
+   "actor": "admin",
+   "node": "node1",
+   "incident_id": 58,
+   "event": "job_dispatched",
+   "details": "{\"job\": \"757ab24111914454879da376ad71dbba\", \"action\": \"restart_service\", \"target\": \"nginx\", \"attempt\": 1}"
+  },
+  {
+   "id": 554,
+   "ts": "2026-11-22T08:45:13.732+00:00",
+   "actor": "agent",
+   "node": "node1",
+   "incident_id": 58,
+   "event": "job_claimed",
+   "details": "{\"job\": \"757ab24111914454879da376ad71dbba\", \"action\": \"restart_service\", \"target\": \"nginx\"}"
+  },
+  {
+   "id": 555,
+   "ts": "2026-11-22T08:45:13.778+00:00",
+   "actor": "agent",
+   "node": "node1",
+   "incident_id": 58,
+   "event": "job_succeeded",
+   "details": "{\"job\": \"757ab24111914454879da376ad71dbba\", \"action\": \"restart_service\", \"target\": \"nginx\", \"exit_code\": 0, \"output\": \"post-action state: active/running\"}"
+  },
+  {
+   "id": 558,
+   "ts": "2026-11-22T08:45:16.308+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 58,
+   "event": "incident_resolved",
+   "details": "{\"resolution\": \"Recovered after administrator approval. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.\", \"verified\": true}"
+  }
+ ],
+ "can_approve": false
+}

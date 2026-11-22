@@ -1,0 +1,186 @@
+{
+ "incident": {
+  "id": 59,
+  "node": "node1",
+  "type": "SERVICE_FAILED",
+  "target": "nginx",
+  "severity": "high",
+  "status": "ESCALATED",
+  "first_bad_at": "2026-11-22T08:45:54.800+00:00",
+  "detected_at": "2026-11-22T08:45:58.304+00:00",
+  "updated_at": "2026-11-22T08:46:11.328+00:00",
+  "action_started_at": "2026-11-22T08:45:58.304+00:00",
+  "verified_at": null,
+  "resolved_at": null,
+  "observation": "nginx: ActiveState=failed, SubState=failed, Result=exit-code, exit status=0 (5 consecutive reports).",
+  "diagnosis": "Likely cause: the main process was killed by a signal (a crash or kill -9). Most recent error in the journal: 2026-11-22T08:45:54+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.",
+  "diagnostics": "{\"unit\": {\"active\": \"failed\", \"sub\": \"failed\", \"result\": \"signal\", \"exec_main_status\": \"9\", \"main_pid\": 0, \"n_restarts\": \"0\"}, \"journal_tail\": [\"2026-11-22T08:36:33+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T08:36:33+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL\", \"2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Killing process 921 (nginx) with signal SIGKILL.\", \"2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.\", \"2026-11-22T08:44:09+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T08:44:09+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T08:44:52+00:00 node1 systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T08:44:52+00:00 node1 systemd[1]: nginx.service: Deactivated successfully.\", \"2026-11-22T08:44:52+00:00 node1 systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T08:45:13+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T08:45:13+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T08:45:54+00:00 node1 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL\", \"2026-11-22T08:45:54+00:00 node1 systemd[1]: nginx.service: Killing process 2077 (nginx) with signal SIGKILL.\", \"2026-11-22T08:45:54+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.\"]}",
+  "action": "restart_service",
+  "attempts": 2,
+  "next_action_at": "2026-11-22T08:46:09.304+00:00",
+  "verify_deadline": null,
+  "approved_by": null,
+  "note": "Escalated to administrator. Attempt 2 failed: job failed (exit 1): post-action state: failed/failed. All 2 attempts used.",
+  "resolution": null
+ },
+ "evidence": {
+  "unit": {
+   "active": "failed",
+   "sub": "failed",
+   "result": "signal",
+   "exec_main_status": "9",
+   "main_pid": 0,
+   "n_restarts": "0"
+  },
+  "journal_tail": [
+   "2026-11-22T08:36:33+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T08:36:33+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL",
+   "2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Killing process 921 (nginx) with signal SIGKILL.",
+   "2026-11-22T08:44:03+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.",
+   "2026-11-22T08:44:09+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T08:44:09+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T08:44:52+00:00 node1 systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T08:44:52+00:00 node1 systemd[1]: nginx.service: Deactivated successfully.",
+   "2026-11-22T08:44:52+00:00 node1 systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T08:45:13+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T08:45:13+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T08:45:54+00:00 node1 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL",
+   "2026-11-22T08:45:54+00:00 node1 systemd[1]: nginx.service: Killing process 2077 (nginx) with signal SIGKILL.",
+   "2026-11-22T08:45:54+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'."
+  ]
+ },
+ "jobs": [
+  {
+   "id": "b7c119403b874c0c8eaf630cf4670b37",
+   "incident_id": 59,
+   "node": "node1",
+   "action": "restart_service",
+   "target": "nginx",
+   "attempt": 1,
+   "initiated_by": "engine",
+   "status": "FAILED",
+   "timeout_s": 30,
+   "created_at": "2026-11-22T08:45:58.304+00:00",
+   "expires_at": "2026-11-22T08:46:28.304+00:00",
+   "claimed_at": "2026-11-22T08:45:58.896+00:00",
+   "lease_until": "2026-11-22T08:46:43.896+00:00",
+   "started_at": "2026-11-22T08:45:58.967+00:00",
+   "completed_at": "2026-11-22T08:45:58.936+00:00",
+   "exit_code": 1,
+   "output": "Job for nginx.service failed because the control process exited with error code.\nSee \"systemctl status nginx.service\" and \"journalctl -xeu nginx.service\" for details.\npost-action state: failed/failed"
+  },
+  {
+   "id": "1c366ccdfeb9487bb0d46c9b5582ef3e",
+   "incident_id": 59,
+   "node": "node1",
+   "action": "restart_service",
+   "target": "nginx",
+   "attempt": 2,
+   "initiated_by": "engine",
+   "status": "FAILED",
+   "timeout_s": 30,
+   "created_at": "2026-11-22T08:46:09.309+00:00",
+   "expires_at": "2026-11-22T08:46:39.309+00:00",
+   "claimed_at": "2026-11-22T08:46:10.281+00:00",
+   "lease_until": "2026-11-22T08:46:55.281+00:00",
+   "started_at": "2026-11-22T08:46:10.356+00:00",
+   "completed_at": "2026-11-22T08:46:10.324+00:00",
+   "exit_code": 1,
+   "output": "Job for nginx.service failed because the control process exited with error code.\nSee \"systemctl status nginx.service\" and \"journalctl -xeu nginx.service\" for details.\npost-action state: failed/failed"
+  }
+ ],
+ "audit": [
+  {
+   "id": 561,
+   "ts": "2026-11-22T08:45:58.323+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "incident_opened",
+   "details": "{\"type\": \"SERVICE_FAILED\", \"target\": \"nginx\", \"observation\": \"nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).\"}"
+  },
+  {
+   "id": 562,
+   "ts": "2026-11-22T08:45:58.363+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "job_dispatched",
+   "details": "{\"job\": \"b7c119403b874c0c8eaf630cf4670b37\", \"action\": \"restart_service\", \"target\": \"nginx\", \"attempt\": 1}"
+  },
+  {
+   "id": 563,
+   "ts": "2026-11-22T08:45:58.904+00:00",
+   "actor": "agent",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "job_claimed",
+   "details": "{\"job\": \"b7c119403b874c0c8eaf630cf4670b37\", \"action\": \"restart_service\", \"target\": \"nginx\"}"
+  },
+  {
+   "id": 564,
+   "ts": "2026-11-22T08:45:58.942+00:00",
+   "actor": "agent",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "job_failed",
+   "details": "{\"job\": \"b7c119403b874c0c8eaf630cf4670b37\", \"action\": \"restart_service\", \"target\": \"nginx\", \"exit_code\": 1, \"output\": \"Job for nginx.service failed because the control process exited with error code.\\nSee \\\"systemctl status nginx.service\\\" and \\\"journalctl -xeu nginx.service\\\" for details.\\npost-action state: failed/failed\"}"
+  },
+  {
+   "id": 565,
+   "ts": "2026-11-22T08:45:59.306+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "attempt_failed",
+   "details": "{\"attempt\": 1, \"reason\": \"job failed (exit 1): post-action state: failed/failed\"}"
+  },
+  {
+   "id": 566,
+   "ts": "2026-11-22T08:46:09.349+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "job_dispatched",
+   "details": "{\"job\": \"1c366ccdfeb9487bb0d46c9b5582ef3e\", \"action\": \"restart_service\", \"target\": \"nginx\", \"attempt\": 2}"
+  },
+  {
+   "id": 567,
+   "ts": "2026-11-22T08:46:10.293+00:00",
+   "actor": "agent",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "job_claimed",
+   "details": "{\"job\": \"1c366ccdfeb9487bb0d46c9b5582ef3e\", \"action\": \"restart_service\", \"target\": \"nginx\"}"
+  },
+  {
+   "id": 568,
+   "ts": "2026-11-22T08:46:10.331+00:00",
+   "actor": "agent",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "job_failed",
+   "details": "{\"job\": \"1c366ccdfeb9487bb0d46c9b5582ef3e\", \"action\": \"restart_service\", \"target\": \"nginx\", \"exit_code\": 1, \"output\": \"Job for nginx.service failed because the control process exited with error code.\\nSee \\\"systemctl status nginx.service\\\" and \\\"journalctl -xeu nginx.service\\\" for details.\\npost-action state: failed/failed\"}"
+  },
+  {
+   "id": 569,
+   "ts": "2026-11-22T08:46:11.316+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "attempt_failed",
+   "details": "{\"attempt\": 2, \"reason\": \"job failed (exit 1): post-action state: failed/failed\"}"
+  },
+  {
+   "id": 570,
+   "ts": "2026-11-22T08:46:11.340+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 59,
+   "event": "incident_escalated",
+   "details": "{\"reason\": \"Attempt 2 failed: job failed (exit 1): post-action state: failed/failed. All 2 attempts used.\"}"
+  }
+ ],
+ "can_approve": true
+}

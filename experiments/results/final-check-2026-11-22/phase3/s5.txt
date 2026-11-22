@@ -1,0 +1,8 @@
+injected brute on node1 at 2026-11-22T08:48:49.786+00:00 (phase3)
+s5-brute: incident #60 SSH_BRUTEFORCE 192.168.122.12 on node1 -> RESOLVED | detect 6.59s | final 27.61s | attempts 1 | approved_by None
+   08:48:56.388 engine  incident_opened      8 failed SSH password attempts from 192.168.122.12 in the last 60s (threshold 5); most recent at 14:18:54.
+   08:48:56.426 engine  job_dispatched       
+   08:48:57.050 agent   job_claimed          
+   08:48:57.269 agent   job_succeeded        blocked: 192.168.122.12 (22/tcp)
+   08:49:17.395 engine  incident_resolved    Recovered automatically. Verified: no new failed logins from 192.168.122.12 in the 20s after the block (last at 14:19:07).
+   note: The node reports the action succeeded. The controller is now verifying independently.

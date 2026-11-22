@@ -1,0 +1,17 @@
+INFO:     Started server process [51245]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+ERROR:    [Errno 98] error while attempting to bind on address ('192.168.122.1', 8001): address already in use
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+=== controller restart 2026-11-22T08:56:31.854
+INFO:     Started server process [57689]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://192.168.122.1:8001 (Press CTRL+C to quit)
+2026-11-22 14:26:44,146 INFO selfheal.engine: incident 68 opened: NODE_UNREACHABLE agent on node1
+2026-11-22 14:26:44,159 INFO selfheal.engine: incident 69 opened: NODE_UNREACHABLE agent on node2
+2026-11-22 14:26:58,153 INFO selfheal.engine: incident 68 resolved: Condition cleared without automated action.
+2026-11-22 14:26:58,175 INFO selfheal.engine: incident 69 resolved: Condition cleared without automated action.
+2026-11-22 14:27:00,149 INFO selfheal.engine: incident 70 opened: SERVICE_FAILED nginx on node1
+2026-11-22 14:27:03,170 INFO selfheal.engine: incident 70 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.

@@ -1,0 +1,17 @@
+== node1 agent log
+Nov 22 08:55:56.116500 node1 python3[913]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 2s. Services are left untouched.
+Nov 22 08:55:58.136863 node1 python3[913]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 4s. Services are left untouched.
+Nov 22 08:56:02.152819 node1 python3[913]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 08:56:10.175230 node1 python3[913]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 16s. Services are left untouched.
+Nov 22 08:56:26.191858 node1 python3[913]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 30s. Services are left untouched.
+Nov 22 08:56:56.238538 node1 python3[913]: INFO controller reachable again
+Nov 22 08:57:00.324319 node1 sudo[4554]: selfheal : PWD=/ ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 22 08:57:00.324741 node1 sudo[4554]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=999)
+Nov 22 08:57:00.342372 node1 sudo[4554]: pam_unix(sudo:session): session closed for user root
+== node2 agent log
+Nov 22 08:55:56.109923 node2 python3[2222]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 2s. Services are left untouched.
+Nov 22 08:55:58.126650 node2 python3[2222]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 4s. Services are left untouched.
+Nov 22 08:56:02.146789 node2 python3[2222]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 8s. Services are left untouched.
+Nov 22 08:56:10.166038 node2 python3[2222]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 16s. Services are left untouched.
+Nov 22 08:56:26.178214 node2 python3[2222]: WARNING controller unreachable (<urlopen error [Errno 111] Connection refused>); retrying in 30s. Services are left untouched.
+Nov 22 08:56:56.227908 node2 python3[2222]: INFO controller reachable again

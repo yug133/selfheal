@@ -1,0 +1,8 @@
+injected hang-backend on node1 at 2026-11-22T08:44:31.949+00:00 (phase3)
+s2-hang-backend: incident #57 APP_UNHEALTHY demo-backend on node1 -> RESOLVED | detect 8.32s | final 10.34s | attempts 1 | approved_by None
+   08:44:40.288 engine  incident_opened      HTTP check 'app' (http://192.168.122.11/app/) failed 2 times in a row (last: HTTP 504) while systemd reports nginx, demo-backend as active.
+   08:44:40.322 engine  job_dispatched       
+   08:44:41.042 agent   job_claimed          
+   08:44:41.090 agent   job_succeeded        post-action state: active/running
+   08:44:42.292 engine  incident_resolved    Recovered automatically. Verified: HTTP checks ['app'] pass again from the controller.
+   note: The node reports the action succeeded. The controller is now verifying independently.

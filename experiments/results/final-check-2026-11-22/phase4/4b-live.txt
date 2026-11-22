@@ -1,0 +1,12 @@
+inserted at 2026-11-22T08:55:02.414+00:00
+restart_service ssh (expires in 30s): status=REJECTED claimed=2026-11-22T08:55:04.055+00:00 output="'ssh' is not in this node's restart allowlist"
+run_command id (expires in 30s): status=REJECTED claimed=2026-11-22T08:55:04.055+00:00 output="unknown action 'run_command'"
+restart_service nginx (expires in -5s): status=PENDING claimed=None output=None
+ audit 08:55:04.058 agent job_claimed {"job": "test036c92e0445da37ba791403b8ef8", "action": "restart_service", "target": "ssh"}
+ audit 08:55:04.061 agent job_claimed {"job": "teste27f65aa472fac247aa9d5fbd325", "action": "run_command", "target": "id"}
+ audit 08:55:04.071 agent job_rejected {"job": "test036c92e0445da37ba791403b8ef8", "action": "restart_service", "target": "ssh", "exit_code": null, "output": "'ssh' is not in this
+ audit 08:55:04.084 agent job_rejected {"job": "teste27f65aa472fac247aa9d5fbd325", "action": "run_command", "target": "id", "exit_code": null, "output": "unknown action 'run_comma
+WARNING rejected job test036c92e0445da37ba791403b8ef8: 'ssh' is not in this node's restart allowlist
+WARNING rejected job teste27f65aa472fac247aa9d5fbd325: unknown action 'run_command'
+marked expired: 1
+0 pending jobs left

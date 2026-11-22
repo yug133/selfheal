@@ -1,0 +1,7 @@
+s1-crash-nginx: incident #56 SERVICE_FAILED nginx on node1 -> RESOLVED | detect 3.14s | final 7.15s | attempts 1 | approved_by None
+   08:44:07.276 engine  incident_opened      nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).
+   08:44:07.305 engine  job_dispatched       
+   08:44:09.228 agent   job_claimed          
+   08:44:09.284 agent   job_succeeded        post-action state: active/running
+   08:44:11.274 engine  incident_resolved    Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+   note: The node reports the action succeeded. The controller is now verifying independently.

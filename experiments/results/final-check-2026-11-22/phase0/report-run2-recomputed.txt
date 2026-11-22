@@ -1,0 +1,45 @@
+
+80 trials -> results/final-check-2026-11-22/phase0/trials-run2-recomputed.csv
+
+fault         label     n  detected  as expected  detection s / recovery s / downtime s
+crash-nginx   auto     10        10           10
+                detection : mean 4.94 | median 4.67 | min 3.91 | max 6.61
+                recovery  : mean 8.14 | median 8.09 | min 6.96 | max 9.61
+                downtime  : mean 5.67 | median 5.86 | min 3.90 | max 6.76
+                service back within 60 s (watcher): 10/10
+hang-backend  auto     10        10           10
+                detection : mean 7.21 | median 7.42 | min 6.07 | max 7.97
+                recovery  : mean 10.11 | median 10.23 | min 8.30 | max 11.53
+brute         auto      5         5            5
+                detection : mean 4.87 | median 4.70 | min 3.67 | max 5.68
+                recovery  : mean 33.87 | median 27.66 | min 25.67 | max 62.65
+cpu-spike     auto      5         0            5
+                detection : -
+crash-nginx   manual    5         0            5
+                detection : -
+                downtime  : mean 7.44 | median 5.99 | min 4.16 | max 14.30
+                service back within 60 s (watcher): 5/5
+hang-backend  selfheal 10        10           10
+                detection : mean 7.58 | median 7.58 | min 6.70 | max 8.46
+                recovery  : mean 10.28 | median 10.36 | min 8.70 | max 11.59
+                downtime  : mean 8.47 | median 9.01 | min 6.79 | max 9.05
+                service back within 60 s (watcher): 10/10
+crash-nginx   systemd  10         0           10
+                detection : -
+                downtime  : mean 0.29 | median 0.26 | min 0.00 | max 0.52
+                service back within 60 s (watcher): 10/10
+hang-backend  systemd   5         0            5
+                detection : -
+                downtime  : -
+                service back within 60 s (watcher): 0/5
+crash-nginx   monit    10         0           10
+                detection : -
+                downtime  : mean 1.14 | median 1.17 | min 0.26 | max 2.08
+                service back within 60 s (watcher): 10/10
+hang-backend  monit    10         0           10
+                detection : -
+                downtime  : mean 8.27 | median 9.05 | min 6.78 | max 9.05
+                service back within 60 s (watcher): 10/10
+
+Recovery success rate: 35/35 = 100% (eligible = trials whose policy allows automatic recovery)
+False positives (incidents no injected fault explains): 0

@@ -1,0 +1,19 @@
+
+> selfheal-dashboard@1.0.0 test
+> node --test scripts/test-timeline.mjs
+
+✔ open incident, elapsed = 0 (clock not yet at first bad): axis >= 5 s, ticks, Detected diamond and Now after it (0.941847ms)
+✔ open incident, elapsed < 1 s: axis >= 5 s, ticks, Detected diamond and Now after it (0.110139ms)
+✔ open incident, now behind detection (client tick lag): axis >= 5 s, ticks, Detected diamond and Now after it (0.088071ms)
+✔ open incident, now before first bad (clock skew): axis >= 5 s, ticks, Detected diamond and Now after it (0.076145ms)
+✔ long-open incident: axis follows elapsed time, not the 5 s floor (0.121783ms)
+✔ resolved incident: axis ends at the last moment (0.109356ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.225814
+test exit 0

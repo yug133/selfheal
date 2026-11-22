@@ -1,0 +1,4 @@
+s6b-stop-agent-after-reset: incident #61 NODE_UNREACHABLE agent on node2 -> RESOLVED | detect 0.72s | final 12.74s | attempts 0 | approved_by None
+   08:49:42.406 engine  incident_opened      No report from the agent for 13s (timeout 12s).
+   08:49:54.414 engine  incident_resolved    Condition cleared without automated action.
+   note: Alert only: no automated action is configured for this condition.

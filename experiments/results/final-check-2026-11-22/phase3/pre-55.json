@@ -1,0 +1,49 @@
+{
+ "incident": {
+  "id": 55,
+  "node": "node2",
+  "type": "NODE_UNREACHABLE",
+  "target": "agent",
+  "severity": "high",
+  "status": "RESOLVED",
+  "first_bad_at": "2026-11-22T08:41:53.171+00:00",
+  "detected_at": "2026-11-22T08:42:05.229+00:00",
+  "updated_at": "2026-11-22T08:42:07.231+00:00",
+  "action_started_at": null,
+  "verified_at": null,
+  "resolved_at": "2026-11-22T08:42:07.229+00:00",
+  "observation": "No report from the agent for ever (since controller start) (timeout 12s).",
+  "diagnosis": "The node still answers HTTP (web), so the machine is up: the agent process or its path to the controller has failed. No automated action: the controller cannot act on a node it cannot reach.",
+  "diagnostics": "{}",
+  "action": null,
+  "attempts": 0,
+  "next_action_at": null,
+  "verify_deadline": null,
+  "approved_by": null,
+  "note": "Alert only: no automated action is configured for this condition.",
+  "resolution": "Condition cleared without automated action."
+ },
+ "evidence": {},
+ "jobs": [],
+ "audit": [
+  {
+   "id": 528,
+   "ts": "2026-11-22T08:42:05.239+00:00",
+   "actor": "engine",
+   "node": "node2",
+   "incident_id": 55,
+   "event": "incident_opened",
+   "details": "{\"type\": \"NODE_UNREACHABLE\", \"target\": \"agent\", \"observation\": \"No report from the agent for ever (since controller start) (timeout 12s).\"}"
+  },
+  {
+   "id": 530,
+   "ts": "2026-11-22T08:42:07.239+00:00",
+   "actor": "engine",
+   "node": "node2",
+   "incident_id": 55,
+   "event": "incident_resolved",
+   "details": "{\"resolution\": \"Condition cleared without automated action.\", \"verified\": false}"
+  }
+ ],
+ "can_approve": false
+}

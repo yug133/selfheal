@@ -1,0 +1,5 @@
+injected stop-nginx on node1 at 2026-11-22T08:44:52.407+00:00 (phase3)
+s3a-stop-nginx: incident #58 SERVICE_STOPPED nginx on node1 -> AWAITING_APPROVAL | detect 4.88s | final 4.91s | attempts 0 | approved_by None
+   08:44:57.296 engine  incident_opened      nginx: ActiveState=inactive, SubState=dead, Result=success, exit status=0 (2 consecutive reports).
+   08:44:57.314 engine  approval_required    
+   note: Policy requires administrator approval before 'restart_service nginx'.

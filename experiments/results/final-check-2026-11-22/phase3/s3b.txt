@@ -1,0 +1,9 @@
+s3b-stop-nginx-approved: incident #58 SERVICE_STOPPED nginx on node1 -> RESOLVED | detect 4.88s | final 23.90s | attempts 1 | approved_by admin
+   08:44:57.296 engine  incident_opened      nginx: ActiveState=inactive, SubState=dead, Result=success, exit status=0 (2 consecutive reports).
+   08:44:57.314 engine  approval_required    
+   08:45:13.128 admin   action_approved      
+   08:45:13.312 admin   job_dispatched       
+   08:45:13.732 agent   job_claimed          
+   08:45:13.778 agent   job_succeeded        post-action state: active/running
+   08:45:16.308 engine  incident_resolved    Recovered after administrator approval. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+   note: The node reports the action succeeded. The controller is now verifying independently.

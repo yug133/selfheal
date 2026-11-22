@@ -1,0 +1,7 @@
+injected stop-agent on node2 at 2026-11-22T08:49:32.672+00:00 (phase3)
+s6-stop-agent: incident #61 NODE_UNREACHABLE agent on node2 -> OPEN | detect 9.72s | final 9.75s | attempts 0 | approved_by None
+   08:49:42.406 engine  incident_opened      No report from the agent for 13s (timeout 12s).
+   note: Alert only: no automated action is configured for this condition.
+status OPEN | jobs 0 | action None | can_approve False
+diagnosis: The node still answers HTTP (web), so the machine is up: the agent process or its path to the controller has failed. No automated action: the controller cannot act on a node it cannot reach.
+note: Alert only: no automated action is configured for this condition.

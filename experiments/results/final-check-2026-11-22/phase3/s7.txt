@@ -1,0 +1,12 @@
+injected crash-nginx on node2 at 2026-11-22T08:50:07.752+00:00 (phase3)
+s7-breaker-1: incident #62 SERVICE_FAILED nginx on node2 -> RESOLVED | detect 4.65s | final 7.66s | attempts 1 | approved_by None
+   08:50:15.411 engine  incident_resolved    Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web'] pass from the controller.
+injected crash-nginx on node2 at 2026-11-22T08:50:53.067+00:00 (phase3)
+s7-breaker-2: incident #63 SERVICE_FAILED nginx on node2 -> RESOLVED | detect 5.35s | final 8.37s | attempts 1 | approved_by None
+   08:51:01.433 engine  incident_resolved    Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web'] pass from the controller.
+injected crash-nginx on node2 at 2026-11-22T08:51:38.484+00:00 (phase3)
+s7-breaker-3: incident #64 SERVICE_FAILED nginx on node2 -> RESOLVED | detect 5.95s | final 9.97s | attempts 1 | approved_by None
+   08:51:48.455 engine  incident_resolved    Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web'] pass from the controller.
+injected crash-nginx on node2 at 2026-11-22T08:52:23.363+00:00 (phase3)
+s7-breaker-4: incident #65 SERVICE_FAILED nginx on node2 -> ESCALATED | detect 4.09s | final 4.14s | attempts 0 | approved_by None
+   08:52:27.505 engine  incident_escalated   Circuit breaker open: 3 automatic recoveries of nginx on node2 in the last 300s. A human should find the root cause.

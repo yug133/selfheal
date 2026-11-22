@@ -1,0 +1,102 @@
+{
+ "incident": {
+  "id": 60,
+  "node": "node1",
+  "type": "SSH_BRUTEFORCE",
+  "target": "192.168.122.12",
+  "severity": "high",
+  "status": "RESOLVED",
+  "first_bad_at": "2026-11-22T08:48:51.956+00:00",
+  "detected_at": "2026-11-22T08:48:56.372+00:00",
+  "updated_at": "2026-11-22T08:49:17.386+00:00",
+  "action_started_at": "2026-11-22T08:48:56.372+00:00",
+  "verified_at": "2026-11-22T08:49:17.383+00:00",
+  "resolved_at": "2026-11-22T08:49:17.383+00:00",
+  "observation": "8 failed SSH password attempts from 192.168.122.12 in the last 60s (threshold 5); most recent at 14:18:54.",
+  "diagnosis": "Likely cause: password guessing (brute force) from a single source address.",
+  "diagnostics": "{\"ssh\": {\"count\": 8, \"first\": \"2026-11-22T08:48:51.956+00:00\", \"last\": \"2026-11-22T08:48:54.357+00:00\"}}",
+  "action": "block_ip",
+  "attempts": 1,
+  "next_action_at": null,
+  "verify_deadline": "2026-11-22T08:49:27.263+00:00",
+  "approved_by": null,
+  "note": "The node reports the action succeeded. The controller is now verifying independently.",
+  "resolution": "Recovered automatically. Verified: no new failed logins from 192.168.122.12 in the 20s after the block (last at 14:19:07)."
+ },
+ "evidence": {
+  "ssh": {
+   "count": 8,
+   "first": "2026-11-22T08:48:51.956+00:00",
+   "last": "2026-11-22T08:48:54.357+00:00"
+  }
+ },
+ "jobs": [
+  {
+   "id": "37c7104225f14849b5370c4134f0edeb",
+   "incident_id": 60,
+   "node": "node1",
+   "action": "block_ip",
+   "target": "192.168.122.12",
+   "attempt": 1,
+   "initiated_by": "engine",
+   "status": "SUCCEEDED",
+   "timeout_s": 30,
+   "created_at": "2026-11-22T08:48:56.372+00:00",
+   "expires_at": "2026-11-22T08:49:26.372+00:00",
+   "claimed_at": "2026-11-22T08:48:57.041+00:00",
+   "lease_until": "2026-11-22T08:49:42.041+00:00",
+   "started_at": "2026-11-22T08:48:57.093+00:00",
+   "completed_at": "2026-11-22T08:48:57.263+00:00",
+   "exit_code": 0,
+   "output": "blocked: 192.168.122.12 (22/tcp)"
+  }
+ ],
+ "audit": [
+  {
+   "id": 580,
+   "ts": "2026-11-22T08:48:56.388+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 60,
+   "event": "incident_opened",
+   "details": "{\"type\": \"SSH_BRUTEFORCE\", \"target\": \"192.168.122.12\", \"observation\": \"8 failed SSH password attempts from 192.168.122.12 in the last 60s (threshold 5); most recent at 14:18:54.\"}"
+  },
+  {
+   "id": 581,
+   "ts": "2026-11-22T08:48:56.426+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 60,
+   "event": "job_dispatched",
+   "details": "{\"job\": \"37c7104225f14849b5370c4134f0edeb\", \"action\": \"block_ip\", \"target\": \"192.168.122.12\", \"attempt\": 1}"
+  },
+  {
+   "id": 582,
+   "ts": "2026-11-22T08:48:57.050+00:00",
+   "actor": "agent",
+   "node": "node1",
+   "incident_id": 60,
+   "event": "job_claimed",
+   "details": "{\"job\": \"37c7104225f14849b5370c4134f0edeb\", \"action\": \"block_ip\", \"target\": \"192.168.122.12\"}"
+  },
+  {
+   "id": 583,
+   "ts": "2026-11-22T08:48:57.269+00:00",
+   "actor": "agent",
+   "node": "node1",
+   "incident_id": 60,
+   "event": "job_succeeded",
+   "details": "{\"job\": \"37c7104225f14849b5370c4134f0edeb\", \"action\": \"block_ip\", \"target\": \"192.168.122.12\", \"exit_code\": 0, \"output\": \"blocked: 192.168.122.12 (22/tcp)\"}"
+  },
+  {
+   "id": 584,
+   "ts": "2026-11-22T08:49:17.395+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 60,
+   "event": "incident_resolved",
+   "details": "{\"resolution\": \"Recovered automatically. Verified: no new failed logins from 192.168.122.12 in the 20s after the block (last at 14:19:07).\", \"verified\": true}"
+  }
+ ],
+ "can_approve": false
+}

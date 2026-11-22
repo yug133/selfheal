@@ -1,0 +1,14 @@
+fault,node,label,injected_at
+crash-nginx,node1,phase3,2026-11-22T08:44:03.653+00:00
+hang-backend,node1,phase3,2026-11-22T08:44:31.949+00:00
+stop-nginx,node1,phase3,2026-11-22T08:44:52.407+00:00
+break-nginx,node1,phase3,2026-11-22T08:45:54.611+00:00
+brute,node1,phase3,2026-11-22T08:48:49.786+00:00
+stop-agent,node2,phase3,2026-11-22T08:49:32.672+00:00
+crash-nginx,node2,phase3,2026-11-22T08:50:07.752+00:00
+crash-nginx,node2,phase3,2026-11-22T08:50:53.067+00:00
+crash-nginx,node2,phase3,2026-11-22T08:51:38.484+00:00
+crash-nginx,node2,phase3,2026-11-22T08:52:23.363+00:00
+crash-nginx,node1,phase3,2026-11-22T08:52:52.812+00:00
+crash-nginx,node1,phase3,2026-11-22T08:53:01.968+00:00
+crash-nginx,node1,phase4e,2026-11-22T08:55:56.410+00:00

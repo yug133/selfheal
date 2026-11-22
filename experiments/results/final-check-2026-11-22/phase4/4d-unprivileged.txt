@@ -1,0 +1,14 @@
+(run as unprivileged yug: input validation only)
+no argument                 exit 2  usage: selfheal-block-ip <IPv4>
+two arguments               exit 2  usage: selfheal-block-ip <IPv4>
+"1.2.3.4; id"               exit 2  refused: '1.2.3.4; id' is not an IPv4 address
+"$(id)"                     exit 2  refused: '$(id)' is not an IPv4 address
+IPv6 ::1                    exit 2  refused: '::1' is not an IPv4 address
+IPv6 fe80::1                exit 2  refused: 'fe80::1' is not an IPv4 address
+garbage                     exit 2  refused: 'not-an-ip' is not an IPv4 address
+octet > 255                 exit 2  refused: '192.168.122.300' is not an IPv4 address
+trailing newline            exit 2  refused: '1.2.3.4
+id' is not an IPv4 address
+127.0.0.1 (reserved)        exit 3  refused: 127.0.0.1 is a reserved address
+0.0.0.0 (reserved)          exit 3  refused: 0.0.0.0 is a reserved address
+0

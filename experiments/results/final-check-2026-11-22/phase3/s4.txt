@@ -1,0 +1,15 @@
+injected break-nginx on node1 at 2026-11-22T08:45:54.611+00:00 (phase3)
+s4-break-nginx: incident #59 SERVICE_FAILED nginx on node1 -> ESCALATED | detect 3.69s | final 16.73s | attempts 2 | approved_by None
+   08:45:58.323 engine  incident_opened      nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).
+   08:45:58.363 engine  job_dispatched       
+   08:45:58.904 agent   job_claimed          
+   08:45:58.942 agent   job_failed           Job for nginx.service failed because the control process exited with error code.
+See "systemctl status nginx.service" and "journalctl -xeu nginx.servi
+   08:45:59.306 engine  attempt_failed       job failed (exit 1): post-action state: failed/failed
+   08:46:09.349 engine  job_dispatched       
+   08:46:10.293 agent   job_claimed          
+   08:46:10.331 agent   job_failed           Job for nginx.service failed because the control process exited with error code.
+See "systemctl status nginx.service" and "journalctl -xeu nginx.servi
+   08:46:11.316 engine  attempt_failed       job failed (exit 1): post-action state: failed/failed
+   08:46:11.340 engine  incident_escalated   Attempt 2 failed: job failed (exit 1): post-action state: failed/failed. All 2 attempts used.
+   note: Escalated to administrator. Attempt 2 failed: job failed (exit 1): post-action state: failed/failed. All 2 attempts used.

@@ -1,0 +1,9 @@
+injected crash-nginx on node1 at 2026-11-22T08:53:01.968+00:00 (phase3)
+f-cooldown-2: incident #67 SERVICE_FAILED nginx on node1 -> RESOLVED | detect 5.50s | final 33.53s | attempts 1 | approved_by None
+   08:53:07.485 engine  incident_opened      nginx: ActiveState=failed, SubState=failed, Result=signal, exit status=9 (2 consecutive reports).
+   08:53:31.505 engine  job_dispatched       
+   08:53:31.880 agent   job_claimed          
+   08:53:31.923 agent   job_succeeded        post-action state: active/running
+   08:53:35.498 engine  incident_resolved    Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+   note: The node reports the action succeeded. The controller is now verifying independently.
+first verified 08:53:01.465000 | second detected 08:53:07.468000 (6.00s after) | second job dispatched 08:53:31.505000 = verified + 30.04s (cooldown 30s)

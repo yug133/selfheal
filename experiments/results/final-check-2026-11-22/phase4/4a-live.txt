@@ -1,0 +1,17 @@
+== from laptop (192.168.122.1)
+report, wrong token:      401
+report, no token:         401
+jobs, wrong token:        401
+== from 192.168.122.11
+report, wrong token:      401
+jobs, wrong token:        401
+admin overview (no auth): 403
+approve with UI header:   403
+== from 192.168.122.12
+report, wrong token:      401
+jobs, wrong token:        401
+admin overview (no auth): 403
+approve with UI header:   403
+08:54:11.641 auth_rejected {"from": "192.168.122.12", "reason": "missing or invalid token"}
+08:54:11.291 auth_rejected {"from": "192.168.122.11", "reason": "missing or invalid token"}
+08:54:10.923 auth_rejected {"from": "192.168.122.1", "reason": "missing or invalid token"}

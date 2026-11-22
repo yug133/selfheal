@@ -1,0 +1,14 @@
+== node1
+Status: active
+active
+active
+active
+local / 200
+local /app/ 200
+== node2
+Status: active
+active
+active
+inactive
+local / 200
+local /app/ 404
