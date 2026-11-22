@@ -37,6 +37,11 @@
   text-align: left;
   font-weight: 500;
 }
+/* Wrap long targets (an IP address plus "on node1", "Service stopped, approved by a person") instead of
+   running out of the cell; ".dense th" sets nowrap for the other tables. */
+.recov__table th.recov__inc {
+  white-space: normal;
+}
 .recov__where {
   color: var(--ink-2);
   font-weight: 400;
@@ -126,8 +131,10 @@
     border: 0 !important;
     padding: 0 !important;
   }
-  .recov__inc {
-    white-space: normal;
+  /* The desktop column width ".recov__table th:first-child" (34%) also matches this row header and would
+     squeeze it in the mobile grid, so "192.168.122.12 on node1" ran out of its cell. */
+  .recov__table th.recov__inc {
+    width: auto;
   }
   .recov__bar {
     grid-row: 2;

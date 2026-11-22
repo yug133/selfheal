@@ -29,7 +29,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
-    "state  open"
+    "top    top"
     "head   action"
     "meta   action"
     "body   body"
@@ -46,7 +46,7 @@
 /* While confirming, the confirmation gets the full width under the headline. */
 .iblock:has(.approve__confirm) {
   grid-template-areas:
-    "state  open"
+    "top    top"
     "head   head"
     "action action"
     "meta   meta"
@@ -54,10 +54,28 @@
     "track  track";
 }
 
-.iblock__state { grid-area: state; }
+/* Status label and timer share one row; the timer wraps under the label when the row is too narrow
+   (a grid cell cannot wrap, so the long label used to run into the timer at 390 px). */
+/* A refused approval adds an error under the button. Let the action column run down beside the body,
+   so the taller control does not stretch the headline/meta rows apart. */
+.iblock:has(.approve__error) {
+  grid-template-areas:
+    "top    top"
+    "head   action"
+    "meta   action"
+    "body   action"
+    "track  track";
+}
+
+.iblock__top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-6);
+}
 .iblock__open {
-  grid-area: open;
-  justify-self: end;
   color: var(--ink-2);
   font-size: var(--fs-sm);
   white-space: nowrap;
@@ -136,10 +154,11 @@
 
 @media (max-width: 720px) {
   .iblock,
-  .iblock:has(.approve__confirm) {
+  .iblock:has(.approve__confirm),
+  .iblock:has(.approve__error) {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      "state  open"
+      "top    top"
       "head   head"
       "action action"
       "meta   meta"

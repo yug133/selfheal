@@ -90,15 +90,17 @@ function IncidentBlock({
 
   return (
     <article className={`iblock iblock--${kind} ${isNew ? "is-new" : ""}`} aria-labelledby={headingId}>
-      <div className="iblock__state">
-        <StatusMark kind={kind} size="lg">
-          {statusWords(i)}
-          {i.status === "ESCALATED" ? ": a person must act" : ""}
-        </StatusMark>
+      <div className="iblock__top">
+        <div className="iblock__state">
+          <StatusMark kind={kind} size="lg">
+            {statusWords(i)}
+            {i.status === "ESCALATED" ? ": a person must act" : ""}
+          </StatusMark>
+        </div>
+        <p className="iblock__open live-value">
+          open for <span className="iblock__open-num">{dur(openFor, { precise: false })}</span>
+        </p>
       </div>
-      <p className="iblock__open live-value">
-        open for <span className="iblock__open-num">{dur(openFor, { precise: false })}</span>
-      </p>
       <h3 id={headingId} className={`iblock__headline ${needsPerson(i) ? "" : "iblock__headline--quiet"}`}>
         {headline(i)}
       </h3>
