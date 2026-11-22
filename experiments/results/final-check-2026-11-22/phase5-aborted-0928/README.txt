@@ -1,0 +1,1 @@
+Aborted at 09:29 UTC: the start-time wait was computed in local time (IST), so trial 1 started inside the node1/nginx breaker window (incident #75, escalated by the circuit breaker, which is correct behaviour). Not used for any result.

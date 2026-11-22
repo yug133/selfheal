@@ -1,0 +1,10 @@
+Date: 2026-11-22 (UTC+05:30 local; all result timestamps UTC)
+Laptop (controller): Ubuntu 25.10, kernel 6.17.0-41-generic, Python 3.10.14 (controller venv: fastapi 0.162.5,
+  uvicorn 0.54.0, httpx 0.28.1, starlette 1.7.0), Node v25.2.1, npm 11.6.2, Google Chrome 157.0.8103.38, libvirt 11.6.0,
+  chrony (sources ntp-nts-*.canonical.com)
+node1: Ubuntu 24.04.5 LTS, kernel 6.8.0-149-generic, nginx 1.24.0, Python 3.12.3, psutil 5.9.8, ufw 0.36.2,
+  stress-ng 0.17.06, systemd-timesyncd (ntp.ubuntu.com)
+node2: same as node1, plus hydra v9.5 (attacker for the brute-force test)
+Clock (node minus laptop, best-RTT median over one SSH connection; tools/clock_offset.py):
+  08:43 UTC  node1 +154.0 ms, node2 +62.3 ms   (laptop chrony: 12 ms slow of NTP, RMS offset 154 ms)
+  09:30 UTC  see phase5/clock-before.txt;  end of Phase 5: phase5/clock-after.txt

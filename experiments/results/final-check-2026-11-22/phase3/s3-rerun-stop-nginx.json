@@ -1,0 +1,75 @@
+{
+ "incident": {
+  "id": 74,
+  "node": "node1",
+  "type": "SERVICE_STOPPED",
+  "target": "nginx",
+  "severity": "medium",
+  "status": "AWAITING_APPROVAL",
+  "first_bad_at": "2026-11-22T09:28:04.427+00:00",
+  "detected_at": "2026-11-22T09:28:08.199+00:00",
+  "updated_at": "2026-11-22T09:28:08.225+00:00",
+  "action_started_at": null,
+  "verified_at": null,
+  "resolved_at": null,
+  "observation": "nginx: ActiveState=inactive, SubState=dead, Result=success, exit status=0 (2 consecutive reports).",
+  "diagnosis": "The unit is inactive with Result=success: it was stopped cleanly, which usually means an administrator or another unit stopped it on purpose. Restarting it automatically could undo a deliberate action, so policy requires approval.",
+  "diagnostics": "{\"unit\": {\"active\": \"inactive\", \"sub\": \"dead\", \"result\": \"success\", \"exec_main_status\": \"0\", \"main_pid\": 0, \"n_restarts\": \"0\"}, \"journal_tail\": [\"2026-11-22T09:25:00+00:00 node1 nginx[8551]: 2026/11/22 09:25:00 [emerg] 8551#8551: unknown directive \\\"this\\\" in /etc/nginx/conf.d/zz-broken.conf:1\", \"2026-11-22T09:25:00+00:00 node1 nginx[8551]: nginx: configuration file /etc/nginx/nginx.conf test failed\", \"2026-11-22T09:25:00+00:00 node1 systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE\", \"2026-11-22T09:25:00+00:00 node1 systemd[1]: nginx.service: Failed with result 'exit-code'.\", \"2026-11-22T09:25:00+00:00 node1 systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T09:25:08+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T09:25:08+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T09:25:24+00:00 node1 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL\", \"2026-11-22T09:25:24+00:00 node1 systemd[1]: nginx.service: Killing process 8637 (nginx) with signal SIGKILL.\", \"2026-11-22T09:25:24+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.\", \"2026-11-22T09:26:15+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T09:26:15+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.\", \"2026-11-22T09:28:03+00:00 node1 systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...\", \"2026-11-22T09:28:03+00:00 node1 systemd[1]: nginx.service: Deactivated successfully.\", \"2026-11-22T09:28:03+00:00 node1 systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server.\"]}",
+  "action": "restart_service",
+  "attempts": 0,
+  "next_action_at": null,
+  "verify_deadline": null,
+  "approved_by": null,
+  "note": "Policy requires administrator approval before 'restart_service nginx'.",
+  "resolution": null
+ },
+ "evidence": {
+  "unit": {
+   "active": "inactive",
+   "sub": "dead",
+   "result": "success",
+   "exec_main_status": "0",
+   "main_pid": 0,
+   "n_restarts": "0"
+  },
+  "journal_tail": [
+   "2026-11-22T09:25:00+00:00 node1 nginx[8551]: 2026/11/22 09:25:00 [emerg] 8551#8551: unknown directive \"this\" in /etc/nginx/conf.d/zz-broken.conf:1",
+   "2026-11-22T09:25:00+00:00 node1 nginx[8551]: nginx: configuration file /etc/nginx/nginx.conf test failed",
+   "2026-11-22T09:25:00+00:00 node1 systemd[1]: nginx.service: Control process exited, code=exited, status=1/FAILURE",
+   "2026-11-22T09:25:00+00:00 node1 systemd[1]: nginx.service: Failed with result 'exit-code'.",
+   "2026-11-22T09:25:00+00:00 node1 systemd[1]: Failed to start nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T09:25:08+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T09:25:08+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T09:25:24+00:00 node1 systemd[1]: nginx.service: Main process exited, code=killed, status=9/KILL",
+   "2026-11-22T09:25:24+00:00 node1 systemd[1]: nginx.service: Killing process 8637 (nginx) with signal SIGKILL.",
+   "2026-11-22T09:25:24+00:00 node1 systemd[1]: nginx.service: Failed with result 'signal'.",
+   "2026-11-22T09:26:15+00:00 node1 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T09:26:15+00:00 node1 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.",
+   "2026-11-22T09:28:03+00:00 node1 systemd[1]: Stopping nginx.service - A high performance web server and a reverse proxy server...",
+   "2026-11-22T09:28:03+00:00 node1 systemd[1]: nginx.service: Deactivated successfully.",
+   "2026-11-22T09:28:03+00:00 node1 systemd[1]: Stopped nginx.service - A high performance web server and a reverse proxy server."
+  ]
+ },
+ "jobs": [],
+ "audit": [
+  {
+   "id": 683,
+   "ts": "2026-11-22T09:28:08.215+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 74,
+   "event": "incident_opened",
+   "details": "{\"type\": \"SERVICE_STOPPED\", \"target\": \"nginx\", \"observation\": \"nginx: ActiveState=inactive, SubState=dead, Result=success, exit status=0 (2 consecutive reports).\"}"
+  },
+  {
+   "id": 684,
+   "ts": "2026-11-22T09:28:08.233+00:00",
+   "actor": "engine",
+   "node": "node1",
+   "incident_id": 74,
+   "event": "approval_required",
+   "details": "{\"action\": \"restart_service\", \"target\": \"nginx\"}"
+  }
+ ],
+ "can_approve": true
+}

@@ -1,0 +1,5 @@
+14:58:50 192.168.122.11: node - laptop = -52.3 ms (RTT 3.0-5.8 ms)
+14:58:52 192.168.122.12: node - laptop = +14.6 ms (RTT 1.8-6.0 ms)
+== crash-nginx 09:28:57
+--- trial 1/5
+injected crash-nginx on node1 at 2026-11-22T09:28:57.270+00:00 (auto)

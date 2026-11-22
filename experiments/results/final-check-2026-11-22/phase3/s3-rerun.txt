@@ -1,0 +1,9 @@
+injected stop-nginx on node1 at 2026-11-22T09:28:03.870+00:00 (phase3)
+s3-rerun-stop-nginx: incident #74 SERVICE_STOPPED nginx on node1 -> AWAITING_APPROVAL | detect 4.33s | final 4.36s | attempts 0 | approved_by None
+   09:28:08.233 engine  approval_required    
+   note: Policy requires administrator approval before 'restart_service nginx'.
+after 10 s: jobs=0 nginx=inactive
+{"ok":true,"incident":74,"previous_status":"AWAITING_APPROVAL"} 200
+s3-rerun-approved: incident #74 SERVICE_STOPPED nginx on node1 -> RESOLVED | detect 3.77s | final 18.79s | attempts 1 | approved_by admin
+   09:28:19.334 admin   action_approved      
+   09:28:23.221 engine  incident_resolved    Recovered after administrator approval. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.

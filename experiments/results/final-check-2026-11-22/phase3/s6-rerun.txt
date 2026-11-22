@@ -1,0 +1,6 @@
+injected stop-agent on node2 at 2026-11-22T09:27:39.743+00:00 (phase3)
+s6-rerun-stop-agent: incident #73 NODE_UNREACHABLE agent on node2 -> OPEN | detect 9.45s | final 9.47s | attempts 0 | approved_by None
+status OPEN | jobs 0 | diagnosis: The node still answers HTTP (web), so the machine is up: the agent process or its path to the controller has f
+node2: nginx=active agent=active
+s6-rerun-after-reset: incident #73 NODE_UNREACHABLE agent on node2 -> RESOLVED | detect 0.31s | final 8.32s | attempts 0 | approved_by None
+   09:27:57.207 engine  incident_resolved    Condition cleared without automated action.

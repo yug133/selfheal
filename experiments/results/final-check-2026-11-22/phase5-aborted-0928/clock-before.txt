@@ -1,0 +1,4 @@
+14:58:50 192.168.122.11: node - laptop = -52.3 ms (RTT 3.0-5.8 ms)
+14:58:52 192.168.122.12: node - laptop = +14.6 ms (RTT 1.8-6.0 ms)
+System time     : 0.001246393 seconds slow of NTP time
+RMS offset      : 0.062915690 seconds

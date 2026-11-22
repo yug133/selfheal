@@ -30,3 +30,12 @@ INFO:     Application startup complete.
 INFO:     Uvicorn running on http://192.168.122.1:8001 (Press CTRL+C to quit)
 2026-11-22 14:56:14,189 INFO selfheal.engine: incident 72 opened: SERVICE_FAILED nginx on node1
 2026-11-22 14:56:17,181 INFO selfheal.engine: incident 72 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 14:57:49,211 INFO selfheal.engine: incident 73 opened: NODE_UNREACHABLE agent on node2
+2026-11-22 14:57:57,216 INFO selfheal.engine: incident 73 resolved: Condition cleared without automated action.
+2026-11-22 14:58:08,224 INFO selfheal.engine: incident 74 opened: SERVICE_STOPPED nginx on node1
+2026-11-22 14:58:23,231 INFO selfheal.engine: incident 74 resolved: Recovered after administrator approval. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
+2026-11-22 14:59:03,231 INFO selfheal.engine: incident 75 opened: SERVICE_FAILED nginx on node1
+2026-11-22 14:59:03,249 WARNING selfheal.engine: incident 75 escalated: Circuit breaker open: 3 automatic recoveries of nginx on node1 in the last 300s. A human should find the root cause.
+2026-11-22 14:59:44,243 INFO selfheal.engine: incident 75 resolved: Condition cleared after escalation (fixed manually or transient).
+2026-11-22 15:00:44,266 INFO selfheal.engine: incident 76 opened: SERVICE_FAILED nginx on node1
+2026-11-22 15:00:47,261 INFO selfheal.engine: incident 76 resolved: Recovered automatically. Verified: systemd reports nginx active and HTTP checks ['web', 'app'] pass from the controller.
